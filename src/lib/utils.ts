@@ -48,3 +48,8 @@ export function greeting(date = new Date()) {
   if (h < 19) return "Buenas tardes";
   return "Buenas noches";
 }
+
+/** Primera letra en mayúscula (las fechas en español vienen en minúscula). */
+export function cap(s: string) {
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}

@@ -83,7 +83,7 @@ export default async function NegocioPage() {
         </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Cobrado este año" value={money(t.collected)} tone="accent" /></Reveal>
         <Reveal i={2}><Stat label="Por cobrar" value={money(t.outstanding)} sub={t.avg_days ? `Cobras en ${Math.round(t.avg_days)} días de media` : undefined} /></Reveal>
         <Reveal i={3}><Stat label="Vencido" value={money(t.overdue)} sub={`${t.overdue_n} facturas`} tone={t.overdue_n ? "danger" : "default"} /></Reveal>

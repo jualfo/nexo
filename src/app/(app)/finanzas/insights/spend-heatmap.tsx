@@ -44,7 +44,7 @@ export function SpendHeatmap({ weeks }: { weeks: Cell[][] }) {
       <p className="h-5 text-sm text-muted">
         {hover ? (
           <>
-            <span className="capitalize">{label(hover.date)}</span> · <span className="font-medium text-foreground">{money(hover.spent ?? 0)}</span>
+            <span>{label(hover.date)[0].toUpperCase() + label(hover.date).slice(1)}</span> · <span className="font-medium text-foreground">{money(hover.spent ?? 0)}</span>
           </>
         ) : (
           "Toca o pasa sobre un día para ver cuánto se gastó."

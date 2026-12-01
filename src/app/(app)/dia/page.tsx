@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { query, one } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { greeting, minutesToHours, pct, todayISO } from "@/lib/utils";
+import { cap, greeting, minutesToHours, pct, todayISO } from "@/lib/utils";
 import { Card, CardHeader, Stat } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -72,7 +72,7 @@ export default async function DiaPage() {
   return (
     <div className="space-y-6">
       <Reveal>
-        <p className="text-sm capitalize text-muted">{dateLabel}</p>
+        <p className="text-sm text-muted">{cap(dateLabel)}</p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {greeting()}, {u.name.split(" ")[0]}
         </h1>
@@ -81,7 +81,7 @@ export default async function DiaPage() {
         </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Tareas" value={`${done}/${tasks.length}`} sub={`${pct(done, tasks.length)}% completado`} tone="accent" /></Reveal>
         <Reveal i={2}><Stat label="Foco hoy" value={minutesToHours(focusToday)} sub={`${minutesToHours(focusTotal)} en 14 días`} /></Reveal>
         <Reveal i={3}><Stat label="Hábitos hoy" value={`${habitsToday}/${habits.length}`} sub="Marca los que cumpliste abajo" /></Reveal>

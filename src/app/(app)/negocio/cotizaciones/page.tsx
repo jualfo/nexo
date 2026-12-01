@@ -39,7 +39,7 @@ export default async function CotizacionesPage() {
     <div className="space-y-6">
       <PageHeader title="Cotizaciones" description="Del borrador al sí del cliente, y de ahí a la factura." />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Con el cliente" value={money(sum("sent"))} sub={`${col("sent").length} enviadas`} tone="warning" /></Reveal>
         <Reveal i={2}><Stat label="Listo para facturar" value={money(sum("accepted"))} sub={`${accepted} aceptadas`} tone="accent" /></Reveal>
         <Reveal i={3}><Stat label="En borrador" value={money(sum("draft"))} sub={`${col("draft").length} cotizaciones`} /></Reveal>

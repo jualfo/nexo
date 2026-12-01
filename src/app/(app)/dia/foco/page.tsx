@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { query } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { minutesToHours, pct, todayISO } from "@/lib/utils";
+import { cap, minutesToHours, pct, todayISO } from "@/lib/utils";
 import { lastDays } from "@/lib/dates";
 import { Card, CardHeader, Stat } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -89,7 +89,7 @@ export default async function FocoPage() {
                 <li key={s.id} className="flex items-center justify-between px-2 py-2.5 text-sm">
                   <span>
                     {s.area}
-                    <span className="ml-2 text-xs capitalize text-muted">{timeFmt.format(new Date(s.started_at.replace(" ", "T")))}</span>
+                    <span className="ml-2 text-xs text-muted">{cap(timeFmt.format(new Date(s.started_at.replace(" ", "T"))))}</span>
                   </span>
                   <span className="tabular-nums">{s.minutes} min</span>
                 </li>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { query } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { cn, todayISO } from "@/lib/utils";
+import { cap, cn, todayISO } from "@/lib/utils";
 import { addDays, fmt, weekDays, weekStart } from "@/lib/dates";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
@@ -83,7 +83,7 @@ export default async function PlannerPage({ searchParams }: { searchParams: Prom
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={2} className="xl:col-span-2">
           <Card className="h-full">
-            <p className="mb-4 text-lg font-semibold capitalize">{fmt(selected, { weekday: "long", day: "numeric", month: "long" })}</p>
+            <p className="mb-4 text-lg font-semibold">{cap(fmt(selected, { weekday: "long", day: "numeric", month: "long" }))}</p>
             <ol className="relative space-y-2 border-l pl-5">
               {dayBlocks(selected).map((b) => (
                 <BlockItem key={b.id} block={{ ...b, start_time: b.start_time.slice(0, 5), end_time: b.end_time.slice(0, 5) }} />

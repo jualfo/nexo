@@ -50,10 +50,10 @@ export function Stat({
     danger: "bg-danger-soft border-transparent",
   }[tone];
   return (
-    <Card className={cn("flex flex-col gap-1", toneCls)}>
+    <Card className={cn("flex min-w-0 flex-col gap-1 p-4 sm:p-5", toneCls)}>
       <p className="text-sm text-muted">{label}</p>
-      <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
-      {sub && <p className="text-xs text-muted">{sub}</p>}
+      <p className="truncate text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">{value}</p>
+      {sub && <p className="line-clamp-2 text-xs text-muted">{sub}</p>}
     </Card>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { query } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
-import { cn, money } from "@/lib/utils";
+import { cap, cn, money } from "@/lib/utils";
 import { fmt } from "@/lib/dates";
 import { CATEGORIES, CATEGORY_COLORS, monthRange } from "@/lib/finance";
 import { Card, Stat } from "@/components/ui/card";
@@ -69,8 +69,8 @@ export default async function MovimientosPage({ searchParams }: { searchParams: 
               {rows.length ? (
                 [...groups.entries()].map(([d, items]) => (
                   <section key={d}>
-                    <p className="sticky top-[calc(7.5rem+env(safe-area-inset-top))] z-10 border-b bg-surface-2/95 px-5 py-1.5 text-xs font-medium capitalize text-muted backdrop-blur lg:top-[calc(4rem+env(safe-area-inset-top))]">
-                      {fmt(d, { weekday: "long", day: "numeric", month: "long" })}
+                    <p className="sticky top-[calc(7.5rem+env(safe-area-inset-top))] z-10 border-b bg-surface-2/95 px-5 py-1.5 text-xs font-medium text-muted backdrop-blur lg:top-[calc(4rem+env(safe-area-inset-top))]">
+                      {cap(fmt(d, { weekday: "long", day: "numeric", month: "long" }))}
                     </p>
                     <ul className="divide-y">
                       {items.map((r) => (

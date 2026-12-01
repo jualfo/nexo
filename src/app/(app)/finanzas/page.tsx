@@ -68,7 +68,7 @@ export default async function FinanzasPage() {
         </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Saldo disponible" value={money(total)} tone="accent" sub={`${accounts.length} cuentas`} /></Reveal>
         <Reveal i={2}><Stat label="Entró este mes" value={money(Number(thisMonth.income))} /></Reveal>
         <Reveal i={3}><Stat label="Salió este mes" value={money(Number(thisMonth.spend))} /></Reveal>
