@@ -10,7 +10,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Módulos"
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="print:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       {MODULES.map((m) => {
         const href = m.items[0].href;

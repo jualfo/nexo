@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
-const PUBLIC = ["/login"];
+const PUBLIC = ["/login", "/pagar/"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -14,7 +14,7 @@ export async function middleware(req: NextRequest) {
     url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
-  if (session && isPublic) {
+  if (session && pathname.startsWith("/login")) {
     return NextResponse.redirect(new URL("/dia", req.url));
   }
   return NextResponse.next();

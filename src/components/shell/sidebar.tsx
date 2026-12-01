@@ -11,7 +11,7 @@ export function Sidebar({ user }: { user: { name: string; email: string } }) {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-surface/60 px-3 py-5 backdrop-blur lg:flex">
+    <aside className="sticky top-0 hidden print:!hidden h-dvh w-64 shrink-0 flex-col border-r bg-surface/60 px-3 py-5 backdrop-blur lg:flex">
       <Link href="/dia" className="px-2">
         <Logo />
       </Link>
@@ -22,7 +22,8 @@ export function Sidebar({ user }: { user: { name: string; email: string } }) {
             <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{m.label}</p>
             <ul className="space-y-0.5">
               {m.items.map((item) => {
-                const active = pathname === item.href;
+                const isRoot = item.href === m.items[0].href;
+                const active = pathname === item.href || (!isRoot && pathname.startsWith(item.href + "/"));
                 const Icon = item.icon;
                 const inner = (
                   <>

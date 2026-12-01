@@ -130,6 +130,68 @@ CREATE TABLE IF NOT EXISTS invoices (
   FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS invoice_items (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  invoice_id  INT UNSIGNED NOT NULL,
+  description VARCHAR(200) NOT NULL,
+  qty         DECIMAL(10,2) NOT NULL DEFAULT 1,
+  unit_price  DECIMAL(12,2) NOT NULL DEFAULT 0,
+  FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Cobros que no vienen de una factura (los de facturas se leen de invoices.paid_at)
+CREATE TABLE IF NOT EXISTS payments (
+  id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id     INT UNSIGNED NOT NULL,
+  client_id   INT UNSIGNED NULL,
+  description VARCHAR(200) NOT NULL,
+  amount      DECIMAL(12,2) NOT NULL,
+  method      VARCHAR(40) NOT NULL DEFAULT 'Transferencia',
+  received_at DATE NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS recurring_invoices (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  client_id  INT UNSIGNED NOT NULL,
+  title      VARCHAR(200) NOT NULL,
+  amount     DECIMAL(12,2) NOT NULL,
+  frequency  ENUM('weekly','monthly','quarterly','yearly') NOT NULL DEFAULT 'monthly',
+  next_date  DATE NOT NULL,
+  active     TINYINT(1) NOT NULL DEFAULT 1,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS payment_links (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  slug       VARCHAR(40) NOT NULL UNIQUE,
+  title      VARCHAR(160) NOT NULL,
+  description VARCHAR(500) NULL,
+  amount     DECIMAL(12,2) NOT NULL,
+  active     TINYINT(1) NOT NULL DEFAULT 1,
+  views      INT UNSIGNED NOT NULL DEFAULT 0,
+  paid_count INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS approvals (
+  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id      INT UNSIGNED NOT NULL,
+  kind         ENUM('refund','expense','discount','writeoff') NOT NULL,
+  title        VARCHAR(200) NOT NULL,
+  amount       DECIMAL(12,2) NOT NULL,
+  requested_by VARCHAR(120) NULL,
+  status       ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  created_at   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  decided_at   TIMESTAMP NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ───────────── Finanzas (Verdelo) ─────────────
 CREATE TABLE IF NOT EXISTS accounts (
   id       INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
