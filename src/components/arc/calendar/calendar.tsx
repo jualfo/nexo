@@ -110,7 +110,7 @@ export function Calendar({
   minDate,
   maxDate,
   disabledDates,
-  locale = "en-US",
+  locale = "es-DO",
   className,
   showToday = false,
 }: CalendarProps) {

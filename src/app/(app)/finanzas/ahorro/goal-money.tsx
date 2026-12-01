@@ -1,5 +1,6 @@
 "use client";
 
+import { useNotify } from "@/components/ui/notify";
 import { useRef, useState, useTransition } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { deleteSavingsGoal, moveSavings } from "../actions";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export function GoalMoney({ id }: { id: number }) {
+  const notify = useNotify();
   const [amount, setAmount] = useState("");
   const [pending, start] = useTransition();
   const ref = useRef<HTMLInputElement>(null);
@@ -20,6 +22,7 @@ export function GoalMoney({ id }: { id: number }) {
     start(async () => {
       await moveSavings(fd);
       setAmount("");
+      notify.success(direction === "in" ? "Dinero agregado a la meta" : "Dinero retirado de la meta");
     });
   };
 

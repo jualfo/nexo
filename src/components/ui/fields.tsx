@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { EmptyState as ArcEmptyState } from "@/components/arc/empty-state/empty-state";
 
 const base =
   "h-11 w-full rounded-xl border bg-surface px-3.5 text-base sm:text-[15px] outline-none transition-shadow placeholder:text-muted focus:shadow-[0_0_0_3px_var(--ring)]";
@@ -26,10 +27,5 @@ export function Field({ label, children, className }: { label: string; children:
 }
 
 export function EmptyState({ title, hint }: { title: string; hint?: string }) {
-  return (
-    <div className="rounded-2xl border border-dashed px-6 py-10 text-center">
-      <p className="font-medium">{title}</p>
-      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
-    </div>
-  );
+  return <ArcEmptyState title={title} description={hint ?? ""} />;
 }

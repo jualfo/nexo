@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Urbanist } from "next/font/google";
-import { ThemeProvider } from "next-themes";
 import { Pwa } from "@/components/pwa";
+import "@/components/arc/foundation.css";
 import "./globals.css";
+import { Providers } from "@/components/providers";
 
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist", display: "swap" });
 
@@ -23,19 +24,19 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f4ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e100f" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1b1b" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning className={urbanist.variable}>
+    <html lang="es" data-accent="green" suppressHydrationWarning className={urbanist.variable}>
       <body className="min-h-dvh font-sans">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <Providers>
           {children}
           <Pwa />
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );

@@ -10,6 +10,7 @@ import { MonthNav } from "@/components/ui/month-nav";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { SpendHeatmap } from "./spend-heatmap";
+import { CategoryDonut } from "./category-donut";
 
 export const metadata: Metadata = { title: "Insights de gasto" };
 
@@ -79,13 +80,9 @@ export default async function FinanzasInsightsPage({ searchParams }: { searchPar
         <Reveal i={5} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Por categoría" hint="Comparado con el mes anterior" />
-            {spend > 0 && (
-              <div className="mb-5 flex h-3 overflow-hidden rounded-full">
-                {byCat.map((c) => (
-                  <span key={c.category} title={c.category} style={{ width: `${(Number(c.spent) / spend) * 100}%`, background: CATEGORY_COLORS[c.category] ?? "var(--muted)" }} />
-                ))}
-              </div>
-            )}
+            <div className="mb-4 flex justify-center">
+              <CategoryDonut data={byCat.map((c) => ({ category: c.category, spent: Number(c.spent) }))} />
+            </div>
             <ul className="divide-y">
               {byCat.map((c) => {
                 const before = prevMap.get(c.category) ?? 0;
@@ -96,7 +93,7 @@ export default async function FinanzasInsightsPage({ searchParams }: { searchPar
                     <span className="min-w-0 flex-1 truncate">{c.category}</span>
                     <span className="hidden text-xs text-muted sm:inline">{c.n} mov.</span>
                     {delta != null && (
-                      <span className={`w-14 text-right text-xs tabular-nums ${delta > 0 ? "text-warning" : "text-accent"}`}>
+                      <span className={`w-14 text-right text-xs tabular-nums ${delta > 0 ? "text-warning" : "text-accent-strong"}`}>
                         {delta > 0 ? "▲" : "▼"} {Math.abs(delta)}%
                       </span>
                     )}

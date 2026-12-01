@@ -19,7 +19,7 @@ export function MobileNav() {
           <Link
             key={m.id}
             href={href}
-            className={cn("flex h-16 flex-col items-center justify-center gap-1 text-xs", active ? "text-accent" : "text-muted")}
+            className={cn("flex h-16 flex-col items-center justify-center gap-1 text-xs", active ? "text-accent-strong" : "text-muted")}
           >
             <m.icon className="h-5 w-5" />
             {m.short}

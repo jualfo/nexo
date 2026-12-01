@@ -1,7 +1,9 @@
 "use client";
 
+import { ConfirmDelete } from "@/components/ui/confirm-delete";
+import { useNotify } from "@/components/ui/notify";
 import { useRef, useTransition } from "react";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { addGoal, deleteGoal, stepGoal } from "../actions";
 import { AREAS } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
@@ -18,21 +20,13 @@ export function GoalControls({ id, target }: { id: number; target: number }) {
       <Button variant="secondary" size="sm" disabled={pending} onClick={() => start(() => stepGoal(id, step))}>
         <Plus className="h-3.5 w-3.5" /> {step}
       </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="ml-auto"
-        disabled={pending}
-        onClick={() => start(() => deleteGoal(id))}
-        aria-label="Eliminar meta"
-      >
-        <Trash2 className="h-3.5 w-3.5" />
-      </Button>
+      <ConfirmDelete className="ml-auto" action={() => deleteGoal(id)} prompt="¿Eliminar meta?" />
     </div>
   );
 }
 
 export function NewGoalForm() {
+  const notify = useNotify();
   const ref = useRef<HTMLFormElement>(null);
   return (
     <form
@@ -40,6 +34,7 @@ export function NewGoalForm() {
       action={async (fd) => {
         await addGoal(fd);
         ref.current?.reset();
+        notify.success("Meta creada");
       }}
       className="flex h-full flex-col gap-3"
     >

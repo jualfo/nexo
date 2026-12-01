@@ -14,15 +14,15 @@ export type ThemePreference = "light" | "dark" | "system";
 
 /** Statuses in menu order. Each one has its own dot shape as well as color: solid, barred, or hollow. */
 export const userStatuses: { value: UserStatus; label: string }[] = [
-  { value: "available", label: "Available" },
-  { value: "busy", label: "Busy" },
-  { value: "away", label: "Away" },
+  { value: "available", label: "Disponible" },
+  { value: "busy", label: "Ocupado" },
+  { value: "away", label: "Ausente" },
 ];
 
 const themes: { value: ThemePreference; label: string; icon: ReactNode }[] = [
-  { value: "light", label: "Light", icon: <Sun size={14} strokeWidth={1.75} aria-hidden="true" /> },
-  { value: "dark", label: "Dark", icon: <Moon size={14} strokeWidth={1.75} aria-hidden="true" /> },
-  { value: "system", label: "System", icon: <Monitor size={14} strokeWidth={1.75} aria-hidden="true" /> },
+  { value: "light", label: "Claro", icon: <Sun size={14} strokeWidth={1.75} aria-hidden="true" /> },
+  { value: "dark", label: "Oscuro", icon: <Moon size={14} strokeWidth={1.75} aria-hidden="true" /> },
+  { value: "system", label: "Sistema", icon: <Monitor size={14} strokeWidth={1.75} aria-hidden="true" /> },
 ];
 
 export interface UserMenuUser { name: string; email: string; plan?: string; avatarSrc?: string; avatarSrcSet?: string }
@@ -379,15 +379,15 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
       </>}
       {(showTheme || showStatus) && <>
         <div className={styles.separator} role="separator" />
-        {showStatus && <Segmented label="Status" icon={<PresenceDot status={status} />} value={status} onChange={changeStatus}
+        {showStatus && <Segmented label="Estado" icon={<PresenceDot status={status} />} value={status} onChange={changeStatus}
           options={userStatuses.map(option => ({ ...option, icon: <PresenceDot status={option.value} /> }))} variants={row} />}
-        {showTheme && <Segmented label="Theme" icon={<SunMoon size={16} strokeWidth={1.75} />} value={theme} onChange={changeTheme} options={themes} variants={row} />}
+        {showTheme && <Segmented label="Tema" icon={<SunMoon size={16} strokeWidth={1.75} />} value={theme} onChange={changeTheme} options={themes} variants={row} />}
       </>}
       <div className={styles.separator} role="separator" />
-      <motion.button type="button" role="menuitem" tabIndex={-1} className={styles.item} data-stop="item" data-tone="danger" data-label="Sign out" variants={row}
+      <motion.button type="button" role="menuitem" tabIndex={-1} className={styles.item} data-stop="item" data-tone="danger" data-label="Cerrar sesión" variants={row}
         aria-busy={signingOut || undefined} onPointerMove={onItemPointerMove} onClick={signOut}>
         <span className={styles.icon} aria-hidden="true">{signingOut ? <LoaderCircle className={styles.spinner} size={16} strokeWidth={1.75} /> : <LogOut size={16} strokeWidth={1.75} />}</span>
-        <span className={styles.itemLabel}><Rise text={signingOut ? "Signing out" : "Sign out"} reduced={reduced} /></span>
+        <span className={styles.itemLabel}><Rise text={signingOut ? "Cerrando sesión" : "Cerrar sesión"} reduced={reduced} /></span>
         {signOutKeys && <Keys keys={signOutKeys} />}
       </motion.button>
     </div>

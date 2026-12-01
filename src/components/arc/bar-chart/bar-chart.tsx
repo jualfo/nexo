@@ -57,7 +57,7 @@ function soon(start: () => { stop: () => void }) {
 
 /** Room above the top gridline, the share of each slot a bar fills, its widest size, and the radius of its data end. */
 const TOP = 12, FILL = .58, MAX_BAR = 28, RADIUS = 4;
-const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const grouped = new Intl.NumberFormat("es-DO", { maximumFractionDigits: 0 });
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
 /** Clean gridlines: the smallest step of 1, 2, 3, or 5 that covers the data in four rows or fewer, so shared steps survive a range change. */
@@ -226,7 +226,7 @@ function useReducedMotionSafe() {
   return !!useReducedMotion() && hydrated;
 }
 
-export function BarChart({ data, label, period, unit = "", averageLabel = "Daily average", valueLabel = "Total", categoryLabel = "Day", showAverage = true, height = 176, formatValue = value => grouped.format(value) }: BarChartProps) {
+export function BarChart({ data, label, period, unit = "", averageLabel = "Promedio diario", valueLabel = "Total", categoryLabel = "Day", showAverage = true, height = 176, formatValue = value => grouped.format(value) }: BarChartProps) {
   const reduced = useReducedMotionSafe();
   const figure = useRef<HTMLElement>(null);
   const plot = useRef<HTMLDivElement>(null);
@@ -341,7 +341,7 @@ export function BarChart({ data, label, period, unit = "", averageLabel = "Daily
 
   const scrubbed = scrubbing ? data[index] : null;
   const reading = scrubbed ?? data[last];
-  const valueText = reading ? `${reading.label}: ${formatValue(reading.value)}${suffix}` : "No data";
+  const valueText = reading ? `${reading.label}: ${formatValue(reading.value)}${suffix}` : "Sin datos";
   const highest = data.reduce<BarChartDatum | null>((best, item) => !best || item.value > best.value ? item : best, null);
   const lowest = data.reduce<BarChartDatum | null>((best, item) => !best || item.value < best.value ? item : best, null);
   const summary = `${label}, ${period}. ${averageLabel} ${formatValue(Math.round(average))}${suffix}.${highest ? ` Highest ${highest.label}, ${formatValue(highest.value)}${suffix}.` : ""}${lowest && lowest !== highest ? ` Lowest ${lowest.label}, ${formatValue(lowest.value)}${suffix}.` : ""}`;

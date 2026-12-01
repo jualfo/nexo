@@ -1,11 +1,13 @@
 "use client";
 
+import { useNotify } from "@/components/ui/notify";
 import { useRef, useTransition } from "react";
 import { Plus, X } from "lucide-react";
 import { addJournal, deleteJournal } from "../actions";
 import { Button } from "@/components/ui/button";
 
 export function JournalForm({ kind }: { kind: "entry" | "gratitude" }) {
+  const notify = useNotify();
   const ref = useRef<HTMLFormElement>(null);
   return (
     <form
@@ -13,6 +15,7 @@ export function JournalForm({ kind }: { kind: "entry" | "gratitude" }) {
       action={async (fd) => {
         await addJournal(fd);
         ref.current?.reset();
+        notify.success(kind === "gratitude" ? "Gracias anotada" : "Entrada guardada");
       }}
       className="space-y-3"
     >

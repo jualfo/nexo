@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Trash2 } from "lucide-react";
+import { ConfirmDelete } from "@/components/ui/confirm-delete";
 import { query } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { money, pct, todayISO } from "@/lib/utils";
@@ -9,7 +9,6 @@ import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Select } from "@/components/ui/fields";
-import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
@@ -59,9 +58,7 @@ export default async function PresupuestosPage() {
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: CATEGORY_COLORS[b.category] ?? "var(--muted)" }} />
                     <p className="flex-1 font-semibold">{b.category}</p>
-                    <ActionButton variant="ghost" size="icon" className="h-8 w-8" action={deleteBudget.bind(null, b.id)} aria-label={`Quitar presupuesto de ${b.category}`}>
-                      <Trash2 className="h-4 w-4" />
-                    </ActionButton>
+                    <ConfirmDelete action={deleteBudget.bind(null, b.id)} label="Quitar" prompt="¿Quitar límite?" done="Quitado" />
                   </div>
                   <div className="flex items-end justify-between gap-2">
                     <p className="text-2xl font-semibold tabular-nums">{money(Number(b.spent))}</p>

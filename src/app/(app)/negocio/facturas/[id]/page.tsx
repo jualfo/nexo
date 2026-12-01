@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { ActionButton } from "@/components/ui/action-button";
 import { Reveal } from "@/components/ui/reveal";
 import { PrintButton } from "./print-button";
+import { InvoiceStepper } from "./invoice-stepper";
 import { setInvoiceStatus } from "../../actions";
 
 export const metadata: Metadata = { title: "Factura" };
@@ -69,7 +70,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
       <Reveal i={1}>
         <Card className="relative mx-auto max-w-3xl overflow-hidden p-5 sm:p-10 print:border-0 print:shadow-none">
           {inv.status === "paid" && (
-            <div className="pointer-events-none absolute right-4 top-20 -rotate-12 rounded-xl border-4 border-accent px-3 py-1 text-xl sm:right-8 sm:top-24 sm:px-4 sm:text-3xl font-black uppercase tracking-widest text-accent opacity-80">
+            <div className="pointer-events-none absolute right-4 top-20 -rotate-12 rounded-xl border-4 border-accent px-3 py-1 text-xl sm:right-8 sm:top-24 sm:px-4 sm:text-3xl font-black uppercase tracking-widest text-accent-strong opacity-80">
               Pagada
             </div>
           )}
@@ -82,16 +83,17 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             <Badge tone={state.tone} className="text-sm">{state.label}</Badge>
           </div>
 
-          <ol className="my-8 grid grid-cols-4 print:hidden">
-            {steps.map((s, i) => (
-              <li key={s.label} className="relative flex flex-col items-center gap-1.5 text-center">
-                {i > 0 && <span className={cn("absolute right-1/2 top-2 h-0.5 w-full", s.done ? (s.warn ? "bg-danger" : "bg-accent") : "bg-border")} />}
-                <span className={cn("relative h-4 w-4 rounded-full border-2", s.done ? (s.warn ? "border-danger bg-danger" : "border-accent bg-accent") : "border-border bg-surface")} />
-                <span className="text-[11px] font-medium sm:text-xs">{s.label}</span>
-                <span className="text-[11px] text-muted">{s.date ? shortDate(s.date) : "—"}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="my-8 print:hidden">
+            <InvoiceStepper
+              current={inv.status === "paid" ? steps.length : inv.status === "draft" ? 1 : 2}
+              steps={steps.map((st) => ({
+                id: st.label,
+                label: st.label,
+                description: st.date ? shortDate(st.date) : undefined,
+                error: st.warn ? "Pasó la fecha de vencimiento" : undefined,
+              }))}
+            />
+          </div>
 
           <div className="grid gap-6 border-y py-6 sm:grid-cols-3">
             <div>

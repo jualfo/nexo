@@ -49,7 +49,7 @@ export interface ConfirmMorphProps {
   holdDuration?: number;
   /** Seconds counted down before the action runs in `countdown` mode. */
   countdown?: number;
-  /** Text before the seconds in `countdown` mode, such as "Deleting in". Defaults to the pending label followed by "in". */
+  /** Text before the seconds in `countdown` mode, such as "Eliminando en". Defaults to the pending label followed by "in". */
   countdownLabel?: string;
   /** Runs on confirm. Return a promise to show the pending face; a rejection shows the error face with Retry. */
   onConfirm?: () => void | Promise<unknown>;
@@ -172,8 +172,8 @@ function Seconds({ value, reduced }: { value: number; reduced: boolean }) {
 }
 
 export function ConfirmMorph({
-  label, icon, prompt, confirmLabel = "Delete", cancelLabel = "Cancel", pendingLabel = "Deleting", doneLabel = "Deleted", errorLabel = "Couldn’t finish",
-  retryLabel = "Retry", undoLabel = "Undo", undoingLabel = "Restoring", tone = "danger", confirmMode = "press", holdDuration = 1000, countdown = 3, countdownLabel,
+  label, icon, prompt, confirmLabel = "Eliminar", cancelLabel = "Cancelar", pendingLabel = "Eliminando", doneLabel = "Eliminado", errorLabel = "Couldn’t finish",
+  retryLabel = "Reintentar", undoLabel = "Deshacer", undoingLabel = "Restaurando", tone = "danger", confirmMode = "press", holdDuration = 1000, countdown = 3, countdownLabel,
   onConfirm, onUndo, onCancel, state: stateProp, defaultState = "idle", onStateChange, confirmTimeout = 6000, resultTimeout = 5000, cancelOnOutsidePress = true,
   disabled = false, className, ref,
 }: ConfirmMorphProps) {
@@ -242,12 +242,12 @@ export function ConfirmMorph({
       }
       if (token !== run.current) return;
     }
-    if (kind === "undo") { go("idle"); setAnnouncement("Undone"); return; }
+    if (kind === "undo") { go("idle"); setAnnouncement("Deshecho"); return; }
     go("done");
     setAnnouncement(onUndo ? `${doneLabel}. ${undoLabel} is available.` : doneLabel);
   }, [doneLabel, errorLabel, go, onConfirm, onUndo, pendingLabel, undoLabel, undoingLabel]);
 
-  const cancel = useCallback(() => { onCancel?.(); toIdle(); setAnnouncement("Cancelled"); }, [onCancel, toIdle]);
+  const cancel = useCallback(() => { onCancel?.(); toIdle(); setAnnouncement("Cancelado"); }, [onCancel, toIdle]);
   const expire = useRef(() => {});
   useLayoutEffect(() => { expire.current = () => { if (live.current.state === "confirming") cancel(); else toIdle(); }; });
 

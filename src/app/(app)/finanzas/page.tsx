@@ -154,7 +154,7 @@ export default async function FinanzasPage() {
                     <p className="truncate text-sm">{t.description}</p>
                     <p className="text-xs text-muted">{t.category} · {shortDate(t.occurred_at)}</p>
                   </div>
-                  <p className={`text-sm font-medium tabular-nums ${Number(t.amount) > 0 ? "text-accent" : ""}`}>
+                  <p className={`text-sm font-medium tabular-nums ${Number(t.amount) > 0 ? "text-accent-strong" : ""}`}>
                     {Number(t.amount) > 0 ? "+" : ""}
                     {money(Number(t.amount))}
                   </p>

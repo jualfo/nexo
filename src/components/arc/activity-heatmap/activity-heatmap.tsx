@@ -154,7 +154,7 @@ function RiseText({ text, reduced, children }: { text: string; reduced: boolean;
   </span>;
 }
 
-export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBUTIONS, thresholds, weekStartsOn = 0, selectedDate = null, onSelectDate, actions, locale = "en-US", className }: ActivityHeatmapProps) {
+export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBUTIONS, thresholds, weekStartsOn = 0, selectedDate = null, onSelectDate, actions, locale = "es-DO", className }: ActivityHeatmapProps) {
   const reduced = useReducedMotionSafe();
   const id = useId();
   // Keyed by its words, so an inline unit object does not rebuild every cell on each render.
@@ -352,7 +352,7 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
 
   const selectedCol = hasSelection ? Math.floor((selectedIndex + model.lead) / 7) : 0;
   const selectedRow = hasSelection ? (selectedIndex + model.lead) % 7 : 0;
-  const summary = `${formats.number.format(model.total)} ${noun(model.total, unit)} in ${period}`;
+  const summary = `${formats.number.format(model.total)} ${noun(model.total, unit)} ${period}`;
 
   return <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")}>
     <div className={styles.header}>
@@ -388,15 +388,15 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
         <span className={styles.srOnly}>{caption}</span>
       </span>
       <span className={styles.scale}>
-      <span className={styles.legendText} aria-hidden="true">Less</span>
-      <div className={styles.swatches} role="group" aria-label="Highlight days by level" onKeyDown={onLegendKeyDown}>
+      <span className={styles.legendText} aria-hidden="true">Menos</span>
+      <div className={styles.swatches} role="group" aria-label="Resaltar días por nivel" onKeyDown={onLegendKeyDown}>
         {LEVELS.map(level => <button key={level} type="button" className={styles.swatch} data-level-key={level} data-level={level} tabIndex={level === legendFocus ? 0 : -1}
           aria-pressed={pinned === level} aria-label={`Highlight days with ${ranges[level]}`}
           onClick={() => setPinned(current => current === level ? null : level)}
           onPointerEnter={() => previewLevel(level)} onPointerLeave={() => previewLevel(null)}
           onFocus={() => { setLegendFocus(level); previewLevel(level); }} onBlur={() => previewLevel(null)} />)}
       </div>
-      <span className={styles.legendText} aria-hidden="true">More</span>
+      <span className={styles.legendText} aria-hidden="true">Más</span>
       </span>
     </div>
 

@@ -78,7 +78,7 @@ const formats = new Map<number, Intl.NumberFormat>();
 /** Split a number into columns keyed by place value, so 9.8 → 10.4 keeps the ones column the ones column and a new tens column slides in. */
 function partsFor(value: number, decimals: number): Part[] {
   let format = formats.get(decimals);
-  if (!format) { format = new Intl.NumberFormat("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); formats.set(decimals, format); }
+  if (!format) { format = new Intl.NumberFormat("es-DO", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); formats.set(decimals, format); }
   const parts = format.formatToParts(value);
   let place = parts.reduce((count, part) => count + (part.type === "integer" ? part.value.length : 0), 0), fraction = 0;
   return parts.flatMap((part, index): Part[] => {

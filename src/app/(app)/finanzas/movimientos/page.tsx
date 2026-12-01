@@ -10,7 +10,9 @@ import { EmptyState } from "@/components/ui/fields";
 import { MonthNav } from "@/components/ui/month-nav";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
-import { DeleteTx, NewTransactionForm, TxFilters } from "./tx-forms";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+import { NewTransactionForm, TxFilters } from "./tx-forms";
+import { TxList } from "./tx-list";
 
 export const metadata: Metadata = { title: "Movimientos" };
 
@@ -72,26 +74,18 @@ export default async function MovimientosPage({ searchParams }: { searchParams: 
                     <p className="sticky top-[calc(7.5rem+env(safe-area-inset-top))] z-10 border-b bg-surface-2/95 px-5 py-1.5 text-xs font-medium text-muted backdrop-blur lg:top-[calc(4rem+env(safe-area-inset-top))]">
                       {cap(fmt(d, { weekday: "long", day: "numeric", month: "long" }))}
                     </p>
-                    <ul className="divide-y">
-                      {items.map((r) => (
-                        <li key={r.id} className="group flex items-center gap-3 px-5 py-3">
-                          <span className="h-8 w-1.5 shrink-0 rounded-full" style={{ background: Number(r.amount) > 0 ? "var(--accent)" : CATEGORY_COLORS[r.category] ?? "var(--muted)" }} />
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium">{r.description}</p>
-                            <p className="truncate text-xs text-muted">
-                              {r.category} · {r.account}
-                              {r.member ? ` · ${r.member}` : ""}
-                            </p>
-                          </div>
-                          {!!r.shared && <Badge className="hidden sm:inline-flex">Compartido</Badge>}
-                          <p className={cn("text-right text-sm font-semibold tabular-nums", Number(r.amount) > 0 && "text-accent")}>
-                            {Number(r.amount) > 0 ? "+" : ""}
-                            {money(Number(r.amount))}
-                          </p>
-                          <DeleteTx id={r.id} />
-                        </li>
-                      ))}
-                    </ul>
+                    <TxList
+                      day={fmt(d, { day: "numeric", month: "long" })}
+                      items={items.map((r) => ({
+                        id: r.id,
+                        description: r.description,
+                        category: r.category,
+                        amount: Number(r.amount),
+                        account: r.account,
+                        member: r.member,
+                        shared: !!r.shared,
+                      }))}
+                    />
                   </section>
                 ))
               ) : (
@@ -100,7 +94,7 @@ export default async function MovimientosPage({ searchParams }: { searchParams: 
             </Card>
           </Reveal>
         </div>
-        <Reveal i={4}>
+        <Reveal className="hidden xl:block" i={4}>
           <Card className="xl:sticky xl:top-24">
             <p className="mb-3 font-semibold">Nuevo movimiento</p>
             {accounts.length ? (
@@ -111,6 +105,9 @@ export default async function MovimientosPage({ searchParams }: { searchParams: 
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nuevo movimiento" label="Agregar movimiento">
+        {accounts.length ? <NewTransactionForm accounts={accounts} members={members} /> : <p className="text-sm text-muted">Primero agrega una cuenta en Tarjetas.</p>}
+      </MobileSheet>
     </div>
   );
 }

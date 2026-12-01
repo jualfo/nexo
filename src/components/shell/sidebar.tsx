@@ -41,7 +41,7 @@ export function Sidebar({ user }: { user: { name: string; email: string } }) {
                 );
                 const cls = cn(
                   "relative flex h-9 items-center gap-2.5 rounded-xl px-2.5 text-sm transition-colors",
-                  active ? "font-medium text-accent" : "text-muted hover:text-foreground",
+                  active ? "font-medium text-accent-strong" : "text-muted hover:text-foreground",
                   !item.ready && "pointer-events-none opacity-55",
                 );
                 return (
@@ -64,7 +64,7 @@ export function Sidebar({ user }: { user: { name: string; email: string } }) {
       </nav>
 
       <div className="mt-4 flex items-center gap-3 rounded-2xl border bg-surface p-2.5">
-        <div className="grid h-9 w-9 place-items-center rounded-full bg-accent-soft text-sm font-semibold text-accent">
+        <div className="grid h-9 w-9 place-items-center rounded-full bg-accent-soft text-sm font-semibold text-accent-strong">
           {user.name.slice(0, 1).toUpperCase()}
         </div>
         <div className="min-w-0">

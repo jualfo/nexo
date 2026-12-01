@@ -68,7 +68,7 @@ export default async function PagosPage() {
                       </div>
                       <Badge>{r.method}</Badge>
                       <p className="hidden w-20 text-right text-xs text-muted sm:block">{r.received_at ? shortDate(r.received_at) : ""}</p>
-                      <p className="w-28 text-right text-sm font-semibold tabular-nums text-accent">+{money(Number(r.amount))}</p>
+                      <p className="w-28 text-right text-sm font-semibold tabular-nums text-accent-strong">+{money(Number(r.amount))}</p>
                     </>
                   );
                   return r.kind === "invoice" ? (

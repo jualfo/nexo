@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Reveal } from "@/components/ui/reveal";
 import { RevenueChart } from "./revenue-chart";
+import { CollectionsGauge } from "./collections-gauge";
 
 export const metadata: Metadata = { title: "Negocio" };
 
@@ -100,11 +101,9 @@ export default async function NegocioPage() {
         <Reveal i={6}>
           <Card className="flex h-full flex-col">
             <CardHeader title="Salud de cobros" />
-            <div className="flex items-end gap-3">
-              <p className="text-5xl font-semibold tabular-nums tracking-tight">{health}</p>
-              <p className="pb-2 text-sm text-muted">de 100</p>
+            <div className="flex justify-center">
+              <CollectionsGauge value={health} detail={t.overdue_n ? `${t.overdue_n} facturas vencidas` : "Sin facturas vencidas"} />
             </div>
-            <Progress value={health} tone={health > 80 ? "accent" : health > 50 ? "warning" : "danger"} className="mt-3" />
             <ul className="mt-5 space-y-2 text-sm">
               <li className="flex justify-between"><span className="text-muted">Pendiente sin vencer</span><span className="tabular-nums">{money(t.outstanding - t.overdue)}</span></li>
               <li className="flex justify-between"><span className="text-muted">Vencido</span><span className="tabular-nums text-danger">{money(t.overdue)}</span></li>

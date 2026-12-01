@@ -26,7 +26,7 @@ export function LinkTabs({ tabs, active }: { tabs: { id: string; label: string; 
           scroll={false}
           className={cn(
             "flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm transition-colors",
-            t.id === active ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-foreground",
+            t.id === active ? "bg-accent-soft font-medium text-accent-strong" : "text-muted hover:text-foreground",
           )}
         >
           {t.label}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { ConfirmDelete } from "@/components/ui/confirm-delete";
 import Link from "next/link";
-import { Trash2 } from "lucide-react";
 import { query } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { cn, money } from "@/lib/utils";
@@ -9,7 +9,6 @@ import { Card, CardHeader, Stat } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Select } from "@/components/ui/fields";
-import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
@@ -66,16 +65,14 @@ export default async function TarjetasPage() {
                   <p className="font-mono text-sm tracking-widest opacity-90">•••• {a.last4 ?? "----"}</p>
                 </div>
                 <div className="flex items-center gap-3 px-1 text-sm">
-                  <span className="text-accent">+{money(Number(a.month_in), { compact: true })}</span>
+                  <span className="text-accent-strong">+{money(Number(a.month_in), { compact: true })}</span>
                   <span className="text-muted">−{money(Number(a.month_out), { compact: true })}</span>
                   <span className="text-xs text-muted">este mes</span>
-                  <Link href={`/finanzas/movimientos?a=${a.id}`} className="ml-auto text-xs text-accent hover:underline">
+                  <Link href={`/finanzas/movimientos?a=${a.id}`} className="ml-auto text-xs text-accent-strong hover:underline">
                     {a.n} movimientos
                   </Link>
                   {a.n === 0 && (
-                    <ActionButton variant="ghost" size="icon" className="h-8 w-8" action={deleteAccount.bind(null, a.id)} aria-label="Eliminar cuenta">
-                      <Trash2 className="h-4 w-4" />
-                    </ActionButton>
+                    <ConfirmDelete action={deleteAccount.bind(null, a.id)} prompt="¿Eliminar cuenta?" />
                   )}
                 </div>
               </div>

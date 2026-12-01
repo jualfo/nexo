@@ -1,5 +1,6 @@
 "use client";
 
+import { useNotify } from "@/components/ui/notify";
 import { useRef, useTransition } from "react";
 import { Plus, X } from "lucide-react";
 import { addBlock, deleteBlock } from "../actions";
@@ -38,6 +39,7 @@ export function BlockItem({ block }: { block: Block }) {
 }
 
 export function NewBlockForm({ date }: { date: string }) {
+  const notify = useNotify();
   const ref = useRef<HTMLFormElement>(null);
   return (
     <form
@@ -46,6 +48,7 @@ export function NewBlockForm({ date }: { date: string }) {
       action={async (fd) => {
         await addBlock(fd);
         ref.current?.reset();
+        notify.success("Bloque agregado");
       }}
       className="space-y-3"
     >

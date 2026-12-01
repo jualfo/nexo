@@ -65,7 +65,7 @@ export function WellnessToday({ initial }: { initial: State }) {
               aria-pressed={s.mood === m.value}
               className={cn(
                 "flex flex-col items-center gap-1 rounded-xl border py-3 transition-colors",
-                s.mood === m.value ? "border-transparent bg-accent-soft text-accent" : "hover:bg-surface-2",
+                s.mood === m.value ? "border-transparent bg-accent-soft text-accent-strong" : "hover:bg-surface-2",
               )}
             >
               <span className="text-2xl">{m.emoji}</span>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, Trash2 } from "lucide-react";
+import { ConfirmDelete } from "@/components/ui/confirm-delete";
+import { ArrowRight } from "lucide-react";
 import { query } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { cn, money } from "@/lib/utils";
@@ -8,7 +9,6 @@ import { Card, CardHeader, Stat } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/fields";
-import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { MonthNav } from "@/components/ui/month-nav";
 import { PageHeader } from "@/components/ui/page-header";
@@ -77,17 +77,15 @@ export default async function HogarPage({ searchParams }: { searchParams: Promis
                 <ul className="divide-y">
                   {balances.map((b) => (
                     <li key={b.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
-                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent">{b.name.slice(0, 1)}</div>
+                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent-strong">{b.name.slice(0, 1)}</div>
                       <div className="min-w-0 flex-1">
                         <p className="font-medium">{b.name}</p>
                         <p className="text-xs text-muted">Parte {Math.round((Number(b.share) / shareSum) * 100)}% · pagó {money(b.paid)} · le tocaba {money(b.fair)}</p>
                       </div>
-                      <p className={cn("text-sm font-semibold tabular-nums", b.balance > 0.5 ? "text-accent" : b.balance < -0.5 ? "text-warning" : "text-muted")}>
+                      <p className={cn("text-sm font-semibold tabular-nums", b.balance > 0.5 ? "text-accent-strong" : b.balance < -0.5 ? "text-warning" : "text-muted")}>
                         {b.balance > 0.5 ? `Le deben ${money(b.balance)}` : b.balance < -0.5 ? `Debe ${money(-b.balance)}` : "A mano"}
                       </p>
-                      <ActionButton variant="ghost" size="icon" className="h-8 w-8" action={deleteMember.bind(null, b.id)} aria-label={`Quitar a ${b.name}`}>
-                        <Trash2 className="h-4 w-4" />
-                      </ActionButton>
+                      <ConfirmDelete action={deleteMember.bind(null, b.id)} label="Quitar" prompt={`¿Quitar a ${b.name}?`} done="Quitado" />
                     </li>
                   ))}
                 </ul>
@@ -105,7 +103,7 @@ export default async function HogarPage({ searchParams }: { searchParams: Promis
                   {settle.map((s, i) => (
                     <li key={i} className="flex flex-wrap items-center gap-2 text-[15px]">
                       <span className="font-medium">{s.from}</span>
-                      <ArrowRight className="h-4 w-4 text-accent" />
+                      <ArrowRight className="h-4 w-4 text-accent-strong" />
                       <span className="font-medium">{s.to}</span>
                       <span className="ml-auto font-semibold tabular-nums">{money(s.amount)}</span>
                     </li>

@@ -147,7 +147,7 @@ function Reel({ char, order, entering, rising, duration, stagger, spins, reduced
 
 export function SlotText({ value, format, duration = .9, stagger = .07, spins = 1, align, announce = false, className, style }: SlotTextProps) {
   const reduced = useReducedFlag();
-  const text = typeof value === "number" ? (format ? format(value) : value.toLocaleString("en-US")) : value;
+  const text = typeof value === "number" ? (format ? format(value) : value.toLocaleString("es-DO")) : value;
   const fromEnd = (align ?? (typeof value === "number" ? "end" : "start")) === "end";
   const chars = Array.from(text);
   // A leading run of symbols (a currency sign, a plus) is keyed from the start and never spins into a digit; the rest is

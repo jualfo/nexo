@@ -1,19 +1,25 @@
 "use client";
 
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
-import { ChartTooltip } from "@/components/charts/tooltip";
+import { BarChart } from "@/components/arc/bar-chart/bar-chart";
+
+const day = (d: string, opts: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("es-DO", { timeZone: "UTC", ...opts }).format(new Date(`${d}T12:00:00Z`));
 
 export function FocusChart({ data }: { data: { date: string; minutes: number }[] }) {
-  const rows = data.map((d) => ({ ...d, label: d.date.slice(8, 10) }));
+  const period = data.length ? `${day(data[0].date, { day: "numeric", month: "short" })} – ${day(data[data.length - 1].date, { day: "numeric", month: "short" })}` : "";
   return (
-    <div className="h-48">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
-          <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: "var(--muted)", fontSize: 11 }} />
-          <Tooltip cursor={{ fill: "var(--surface-2)" }} content={<ChartTooltip format={(v) => `${v} min`} />} />
-          <Bar dataKey="minutes" name="Foco" fill="var(--chart-1)" radius={[6, 6, 6, 6]} maxBarSize={28} />
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
+    <BarChart
+      label="Minutos de foco"
+      period={period}
+      unit="min"
+      categoryLabel="Día"
+      averageLabel="Promedio diario"
+      data={data.map((d) => ({
+        key: d.date,
+        label: day(d.date, { weekday: "long", day: "numeric", month: "long" }),
+        axisLabel: day(d.date, { day: "numeric" }),
+        value: d.minutes,
+      }))}
+    />
   );
 }

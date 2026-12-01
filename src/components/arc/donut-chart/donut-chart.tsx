@@ -28,9 +28,9 @@ export interface DonutChartProps {
   size?: number;
   /** Ring thickness in pixels. */
   thickness?: number;
-  /** Segments below this share of the total join "Other". */
+  /** Segments below this share of the total join "Otros". */
   groupBelow?: number;
-  /** The most segments drawn, counting "Other". The smallest parts beyond it are grouped. */
+  /** The most segments drawn, counting "Otros". The smallest parts beyond it are grouped. */
   maxSegments?: number;
   otherLabel?: string;
   /** Controlled selected segment key. Hover and focus preview other segments without changing it. */
@@ -69,11 +69,11 @@ const seriesColor = (index: number) => index < 4 ? `var(--series-${index + 1})` 
 const OTHER_COLOR = "color-mix(in oklab, var(--foreground) 26%, var(--surface))";
 /** Room left outside the ring for the lift; the gap between segments and their corner radius, in pixels. */
 const LIFT = 4, GROW = 2, MARGIN = 7, GAP = 3, CORNER = 4;
-const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
-const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
+const grouped = new Intl.NumberFormat("es-DO", { maximumFractionDigits: 1 });
+const percent = new Intl.NumberFormat("es-DO", { style: "percent", maximumFractionDigits: 0 });
 const shareText = (share: number) => share > 0 && share < .01 ? "<1%" : percent.format(share);
 
-/** Small parts join one "Other" segment, but only when at least two would; grouping a single part hides it for nothing. */
+/** Small parts join one "Otros" segment, but only when at least two would; grouping a single part hides it for nothing. */
 function sliceData(data: DonutChartDatum[], groupBelow: number, maxSegments: number, otherLabel: string): Slice[] {
   const parts = data.filter(item => item.value > 0);
   const total = parts.reduce((sum, item) => sum + item.value, 0);
@@ -172,7 +172,7 @@ function useReducedMotionSafe() {
   return !!useReducedMotion() && hydrated;
 }
 
-export function DonutChart({ data, label, unit = "", formatValue = value => grouped.format(value), totalLabel = "Total", size = 208, thickness = 24, groupBelow = .04, maxSegments = 6, otherLabel = "Other", activeKey, defaultActiveKey = null, onActiveChange, hiddenKeys, defaultHiddenKeys, onHiddenKeysChange, legendAction = "toggle", legend = true, emptyLabel = "No data yet", ref, className }: DonutChartProps) {
+export function DonutChart({ data, label, unit = "", formatValue = value => grouped.format(value), totalLabel = "Total", size = 208, thickness = 24, groupBelow = .04, maxSegments = 6, otherLabel = "Otros", activeKey, defaultActiveKey = null, onActiveChange, hiddenKeys, defaultHiddenKeys, onHiddenKeysChange, legendAction = "toggle", legend = true, emptyLabel = "Sin datos todavía", ref, className }: DonutChartProps) {
   const reduced = useReducedMotionSafe();
   const figure = useRef<HTMLElement>(null);
   useImperativeHandle(ref, () => figure.current as HTMLElement);

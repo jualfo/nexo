@@ -95,7 +95,7 @@ export function FocusTimer() {
             onClick={() => pick(m)}
             className={cn(
               "rounded-full px-3 py-1 text-xs transition-colors",
-              m.id === mode.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:bg-surface-2",
+              m.id === mode.id ? "bg-accent-soft font-medium text-accent-strong" : "text-muted hover:bg-surface-2",
             )}
           >
             {m.label}

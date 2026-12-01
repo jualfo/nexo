@@ -1,5 +1,6 @@
 "use client";
 
+import { useNotify } from "@/components/ui/notify";
 import { useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
@@ -13,6 +14,7 @@ import { cn, todayISO } from "@/lib/utils";
 type Opt = { id: number; name: string };
 
 export function NewTransactionForm({ accounts, members }: { accounts: Opt[]; members: Opt[] }) {
+  const notify = useNotify();
   const ref = useRef<HTMLFormElement>(null);
   const [type, setType] = useState<"out" | "in">("out");
   const cats: readonly string[] = type === "out" ? CATEGORIES : INCOME_CATEGORIES;
@@ -23,6 +25,7 @@ export function NewTransactionForm({ accounts, members }: { accounts: Opt[]; mem
       action={async (fd) => {
         await addTransaction(fd);
         ref.current?.reset();
+        notify.success(type === "out" ? "Gasto guardado" : "Ingreso guardado");
       }}
       className="space-y-3"
     >

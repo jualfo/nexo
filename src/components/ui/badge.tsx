@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const tones = {
   neutral: "bg-surface-2 text-muted ring-border",
-  accent: "bg-accent-soft text-accent ring-transparent",
+  accent: "bg-accent-soft text-accent-strong ring-transparent",
   warning: "bg-warning-soft text-warning ring-transparent",
   danger: "bg-danger-soft text-danger ring-transparent",
 };

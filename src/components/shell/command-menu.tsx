@@ -67,7 +67,7 @@ export function CommandMenu({ open, setOpen }: { open: boolean; setOpen: (v: boo
                         value={`${m.label} ${i.label}`}
                         disabled={!i.ready}
                         onSelect={() => go(i.href)}
-                        className="flex h-10 cursor-pointer items-center gap-3 rounded-xl px-2.5 text-sm data-[disabled=true]:cursor-default data-[disabled=true]:opacity-45 data-[selected=true]:bg-accent-soft data-[selected=true]:text-accent"
+                        className="flex h-10 cursor-pointer items-center gap-3 rounded-xl px-2.5 text-sm data-[disabled=true]:cursor-default data-[disabled=true]:opacity-45 data-[selected=true]:bg-accent-soft data-[selected=true]:text-accent-strong"
                       >
                         <i.icon className="h-4 w-4" />
                         <span className="flex-1">{i.label}</span>
@@ -82,7 +82,7 @@ export function CommandMenu({ open, setOpen }: { open: boolean; setOpen: (v: boo
                       setTheme(resolvedTheme === "dark" ? "light" : "dark");
                       setOpen(false);
                     }}
-                    className="flex h-10 cursor-pointer items-center gap-3 rounded-xl px-2.5 text-sm data-[selected=true]:bg-accent-soft data-[selected=true]:text-accent"
+                    className="flex h-10 cursor-pointer items-center gap-3 rounded-xl px-2.5 text-sm data-[selected=true]:bg-accent-soft data-[selected=true]:text-accent-strong"
                   >
                     <Moon className="h-4 w-4" /> Cambiar tema claro/oscuro
                   </Command.Item>

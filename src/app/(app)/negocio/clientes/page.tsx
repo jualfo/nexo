@@ -96,7 +96,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                 <div>
                   <p className="text-xl font-semibold">{selected.name}</p>
                   <p className="text-sm text-muted">{[selected.contact, selected.city].filter(Boolean).join(" · ")}</p>
-                  {selected.email && <a href={`mailto:${selected.email}`} className="text-sm text-accent hover:underline">{selected.email}</a>}
+                  {selected.email && <a href={`mailto:${selected.email}`} className="text-sm text-accent-strong hover:underline">{selected.email}</a>}
                 </div>
                 <Link href="/negocio/clientes" scroll={false} aria-label="Cerrar" className="rounded-lg p-1 text-muted hover:bg-surface-2">
                   <X className="h-4 w-4" />
