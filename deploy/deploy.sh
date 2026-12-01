@@ -13,7 +13,7 @@ set -euo pipefail
 
 DOMAIN="${1:?Uso: sudo bash deploy.sh nexo.tudominio.com}"
 REPO="${REPO:-https://github.com/jualfo/nexo.git}"
-APP_DIR="${APP_DIR:-/var/www/nexo}"
+APP_DIR="${APP_DIR:-/home/nexo.famjimenez.tech/public_html}"
 PORT="${PORT:-3000}"
 DB_NAME="${DB_NAME:-nexo}"
 DB_USER="${DB_USER:-nexo_user}"

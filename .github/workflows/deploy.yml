@@ -24,6 +24,6 @@ jobs:
           command_timeout: 15m
           script: |
             export REPO_URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-            cd /var/www/nexo
+            cd /home/nexo.famjimenez.tech/public_html
             git fetch "$REPO_URL" main && git checkout FETCH_HEAD -- deploy/update.sh
             bash deploy/update.sh
