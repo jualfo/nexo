@@ -12,11 +12,11 @@ const MODES = [
   { id: "short", label: "Pausa corta", minutes: 5 },
   { id: "long", label: "Pausa larga", minutes: 15 },
 ] as const;
-const AREAS = ["Trabajo", "Aprendizaje", "Casa", "Salud"];
+import { AREAS } from "@/lib/constants";
 
 export function FocusTimer() {
   const [mode, setMode] = useState<(typeof MODES)[number]>(MODES[0]);
-  const [area, setArea] = useState(AREAS[0]);
+  const [area, setArea] = useState<string>(AREAS[0]);
   const [left, setLeft] = useState(MODES[0].minutes * 60);
   const [running, setRunning] = useState(false);
   const endRef = useRef<number | null>(null);

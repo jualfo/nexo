@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 type Task = { id: number; title: string; done: boolean };
 
-export function TaskList({ tasks }: { tasks: Task[] }) {
+export function TaskList({ tasks, date }: { tasks: Task[]; date?: string }) {
   const [optimistic, setOptimistic] = useOptimistic(tasks, (state, id: number) =>
     state.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
   );
@@ -53,6 +53,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
         }}
         className="flex items-center gap-2 rounded-xl border border-dashed px-2 py-1.5"
       >
+        {date && <input type="hidden" name="date" value={date} />}
         <Plus className="h-4 w-4 text-muted" />
         <input
           name="title"

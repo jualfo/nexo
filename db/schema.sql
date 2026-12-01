@@ -77,6 +77,18 @@ CREATE TABLE IF NOT EXISTS wellness_logs (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS plan_blocks (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id    INT UNSIGNED NOT NULL,
+  title      VARCHAR(160) NOT NULL,
+  area       VARCHAR(40) NOT NULL DEFAULT 'Trabajo',
+  block_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  end_time   TIME NOT NULL,
+  INDEX idx_plan_user_date (user_id, block_date),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ───────────── Negocio (Invelo) ─────────────
 CREATE TABLE IF NOT EXISTS clients (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
