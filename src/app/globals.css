@@ -9,6 +9,9 @@
   para que componentes de Arc y pantallas propias compartan exactamente los mismos colores en claro y oscuro.
 */
 :root {
+  /* Misma letra en componentes Arc y pantallas de Nexo */
+  --font-body: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
   --muted: var(--text-secondary);
   --surface-2: var(--surface-muted);
   --accent-soft: var(--accent-subtle);
