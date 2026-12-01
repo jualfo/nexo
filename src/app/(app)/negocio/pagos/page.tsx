@@ -12,6 +12,9 @@ import { EmptyState, Select } from "@/components/ui/fields";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addPayment } from "../actions";
 
 export const metadata: Metadata = { title: "Pagos" };
@@ -43,6 +46,17 @@ export default async function PagosPage() {
   ]);
   const t = totals[0] ?? { month: 0, prev: 0, year: 0 };
   const diff = Number(t.prev) ? Math.round(((Number(t.month) - Number(t.prev)) / Number(t.prev)) * 100) : null;
+
+  const form = (
+    <ResetForm action={addPayment} success="Cobro registrado" className="space-y-4">
+      <Input name="description" required maxLength={200} placeholder="Concepto" aria-label="Concepto" />
+      <MoneyField name="amount" label="Monto" />
+      <ComboField name="client_id" label="Cliente (opcional)" options={clients.map((c) => ({ value: String(c.id), label: c.name }))} />
+      <SelectField name="method" label="Método" defaultValue="Transferencia" options={PAYMENT_METHODS.map((m) => ({ value: m, label: m }))} />
+      <DateField name="received_at" label="Fecha" defaultValue={todayISO()} />
+      <Button type="submit" className="w-full">Registrar</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -83,31 +97,16 @@ export default async function PagosPage() {
             )}
           </Card>
         </Reveal>
-        <Reveal i={5}>
+        <Reveal className="hidden xl:block" i={5}>
           <Card>
             <CardHeader title="Registrar cobro" hint="Para pagos que no vienen de una factura." />
-            <ResetForm action={addPayment} className="space-y-3">
-              <Input name="description" required maxLength={200} placeholder="Concepto" />
-              <Input name="amount" type="number" min={0.01} step="0.01" required placeholder="Monto" />
-              <Select name="client_id" defaultValue="">
-                <option value="">Sin cliente</option>
-                {clients.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
-                ))}
-              </Select>
-              <div className="grid grid-cols-2 gap-2">
-                <Select name="method" defaultValue="Transferencia">
-                  {PAYMENT_METHODS.map((m) => (
-                    <option key={m}>{m}</option>
-                  ))}
-                </Select>
-                <Input name="received_at" type="date" defaultValue={todayISO()} />
-              </div>
-              <Button type="submit" className="w-full">Registrar</Button>
-            </ResetForm>
+            {form}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Registrar cobro" label="Registrar cobro">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

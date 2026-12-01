@@ -13,6 +13,9 @@ import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { LinkTabs, PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addApproval, decideApproval } from "../actions";
 
 export const metadata: Metadata = { title: "Aprobaciones" };
@@ -31,6 +34,16 @@ export default async function AprobacionesPage({ searchParams }: { searchParams:
   const done = rows.filter((r) => r.status !== "pending");
   const shown = decided ? done : pending;
   const oldest = pending.at(-1);
+
+  const form = (
+    <ResetForm action={addApproval} success="Enviada a aprobación" className="space-y-4">
+      <SelectField name="kind" label="Tipo" defaultValue="expense" options={Object.entries(APPROVAL_KINDS).map(([k, v]) => ({ value: k, label: v }))} />
+      <Input name="title" required maxLength={200} placeholder="Ej. Alquiler de lente 85mm" aria-label="Concepto" />
+      <MoneyField name="amount" label="Monto" />
+      <Input name="requested_by" maxLength={120} placeholder="¿Quién lo pide? (opcional)" aria-label="Quién lo pide" />
+      <Button type="submit" className="w-full">Enviar a aprobación</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -90,23 +103,16 @@ export default async function AprobacionesPage({ searchParams }: { searchParams:
             </div>
           )}
         </div>
-        <Reveal i={4}>
+        <Reveal className="hidden xl:block" i={4}>
           <Card>
             <CardHeader title="Nueva solicitud" />
-            <ResetForm action={addApproval} className="space-y-3">
-              <Select name="kind" defaultValue="expense">
-                {Object.entries(APPROVAL_KINDS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </Select>
-              <Input name="title" required maxLength={200} placeholder="Ej. Alquiler de lente 85mm" />
-              <Input name="amount" type="number" min={0} step="0.01" required placeholder="Monto" />
-              <Input name="requested_by" maxLength={120} placeholder="¿Quién lo pide? (opcional)" />
-              <Button type="submit" className="w-full">Enviar a aprobación</Button>
-            </ResetForm>
+            {form}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nueva solicitud" label="Nueva solicitud de aprobación">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

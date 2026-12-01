@@ -12,6 +12,9 @@ import { EmptyState, Select } from "@/components/ui/fields";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { deleteBudget, saveBudget } from "../actions";
 
 export const metadata: Metadata = { title: "Presupuestos" };
@@ -34,6 +37,14 @@ export default async function PresupuestosPage() {
   const daysLeft = r.days - day + 1;
   const over = rows.filter((b) => Number(b.spent) > Number(b.monthly_limit)).length;
   const unused = CATEGORIES.filter((c) => !rows.some((b) => b.category === c));
+
+  const form = (
+    <ResetForm action={saveBudget} success="Límite guardado" className="space-y-4">
+      <SelectField name="category" label="Categoría" defaultValue={unused[0] ?? CATEGORIES[0]} options={CATEGORIES.map((c) => ({ value: c, label: c }))} />
+      <MoneyField name="monthly_limit" label="Límite mensual" quickAdd={[1000, 5000, 10000]} />
+      <Button type="submit" className="w-full">Guardar</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -79,22 +90,17 @@ export default async function PresupuestosPage() {
           })}
           {!rows.length && <div className="sm:col-span-2"><EmptyState title="Sin presupuestos" hint="Pon un límite mensual a tus categorías." /></div>}
         </div>
-        <Reveal i={4}>
+        <Reveal className="hidden xl:block" i={4}>
           <Card>
             <CardHeader title="Agregar o cambiar límite" />
-            <ResetForm action={saveBudget} className="space-y-3">
-              <Select name="category" required defaultValue={unused[0] ?? CATEGORIES[0]}>
-                {CATEGORIES.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </Select>
-              <Input name="monthly_limit" type="number" inputMode="decimal" min={1} step="0.01" required placeholder="Límite mensual" />
-              <Button type="submit" className="w-full">Guardar</Button>
-            </ResetForm>
+            {form}
             <p className="mt-3 text-xs text-muted">La rayita sobre cada barra marca cuánto del mes ha pasado.</p>
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Límite de presupuesto" label="Agregar presupuesto">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

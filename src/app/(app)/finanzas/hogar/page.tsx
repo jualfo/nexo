@@ -13,6 +13,9 @@ import { ResetForm } from "@/components/ui/reset-form";
 import { MonthNav } from "@/components/ui/month-nav";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addMember, deleteMember } from "../actions";
 
 export const metadata: Metadata = { title: "Hogar" };
@@ -57,6 +60,14 @@ export default async function HogarPage({ searchParams }: { searchParams: Promis
       c.amt -= amount;
     }
   }
+
+  const form = (
+    <ResetForm action={addMember} success="Persona agregada" className="space-y-4">
+      <Input name="name" required maxLength={80} placeholder="Nombre" aria-label="Nombre" />
+      <NumberInputField name="share" label="Parte de los gastos" defaultValue={50} min={0} max={100} step={5} />
+      <Button type="submit" className="w-full">Agregar</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -130,21 +141,17 @@ export default async function HogarPage({ searchParams }: { searchParams: Promis
           </Reveal>
         </div>
 
-        <Reveal i={4}>
+        <Reveal className="hidden xl:block" i={4}>
           <Card>
             <CardHeader title="Agregar persona" />
-            <ResetForm action={addMember} className="space-y-3">
-              <Input name="name" required maxLength={80} placeholder="Nombre" />
-              <label className="block space-y-1.5">
-                <span className="text-sm text-muted">Parte de los gastos (peso relativo)</span>
-                <Input name="share" type="number" min={0} max={100} defaultValue={50} />
-              </label>
-              <Button type="submit" className="w-full">Agregar</Button>
-            </ResetForm>
+            {form}
             <p className="mt-3 text-xs text-muted">Si dos personas tienen 50 y 50, cada una paga la mitad. Con 60 y 40, se reparte así.</p>
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Agregar persona" label="Agregar persona">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

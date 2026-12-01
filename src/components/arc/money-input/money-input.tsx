@@ -268,7 +268,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
     setLimitFlash(count => count + 1);
     window.clearTimeout(flashTimer.current);
     flashTimer.current = window.setTimeout(() => setLimitFlash(0), 1400);
-    setAnnouncement(`${toward > 0 ? "Maximum" : "Minimum"} is ${money(limit)}`);
+    setAnnouncement(`${toward > 0 ? "Máximo" : "Mínimo"} is ${money(limit)}`);
   }
 
   function emit(nextMinor: number | null, nextInfo = info) {

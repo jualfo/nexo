@@ -13,6 +13,9 @@ import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addEstimate, estimateToInvoice, moveEstimate } from "../actions";
 
 export const metadata: Metadata = { title: "Cotizaciones" };
@@ -34,6 +37,15 @@ export default async function CotizacionesPage() {
   const sum = (s: EstimateStatus) => col(s).reduce((t, e) => t + Number(e.amount), 0);
   const accepted = col("accepted").length;
   const decided = accepted + col("declined").length;
+
+  const form = (
+    <ResetForm action={addEstimate} success="Cotización creada" className="space-y-4">
+      <ComboField name="client_id" label="Cliente" options={clients.map((c) => ({ value: String(c.id), label: c.name }))} />
+      <Input name="title" placeholder="Ej. Fotos de catálogo" required maxLength={200} aria-label="Concepto" />
+      <MoneyField name="amount" label="Monto" quickAdd={[5000, 10000, 25000]} />
+      <Button type="submit" className="w-full">Crear borrador</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -93,27 +105,20 @@ export default async function CotizacionesPage() {
           </Reveal>
         ))}
 
-        <Reveal i={9}>
+        <Reveal className="hidden xl:block" i={9}>
           <Card>
             <p className="mb-3 font-semibold">Nueva cotización</p>
             {clients.length ? (
-              <ResetForm action={addEstimate} className="space-y-3">
-                <Select name="client_id" required defaultValue="">
-                  <option value="" disabled>Cliente…</option>
-                  {clients.map((c) => (
-                    <option key={c.id} value={c.id}>{c.name}</option>
-                  ))}
-                </Select>
-                <Input name="title" placeholder="Ej. Fotos de catálogo" required maxLength={200} />
-                <Input name="amount" type="number" min={0} step="0.01" placeholder="Monto" required />
-                <Button type="submit" className="w-full">Crear borrador</Button>
-              </ResetForm>
+              form
             ) : (
               <p className="text-sm text-muted">Primero agrega un cliente en Clientes.</p>
             )}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nueva cotización" label="Nueva cotización">
+        {clients.length ? form : <p className="text-sm text-muted">Primero agrega un cliente en Clientes.</p>}
+      </MobileSheet>
     </div>
   );
 }

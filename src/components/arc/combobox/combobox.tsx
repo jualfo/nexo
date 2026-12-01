@@ -57,8 +57,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     defaultValue = "",
     onValueChange,
     description,
-    placeholder = "Search or select…",
-    emptyMessage = "No matches found",
+    placeholder = "Busca o elige…",
+    emptyMessage = "Sin resultados",
     id,
     className,
     disabled,
@@ -230,7 +230,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
             <motion.button
               type="button"
               className={styles.clear}
-              aria-label="Clear selection"
+              aria-label="Quitar selección"
               onMouseDown={event => event.preventDefault()}
               onClick={clear}
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.7, filter: `blur(${motionTokens.blur.subtle}px)` }}

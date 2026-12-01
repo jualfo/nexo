@@ -9,6 +9,9 @@ import { EmptyState } from "@/components/ui/fields";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addSavingsGoal } from "../actions";
 import { GoalMoney } from "./goal-money";
 
@@ -32,6 +35,15 @@ export default async function AhorroPage() {
   const monthly = goals
     .filter((g) => g.due_date && Number(g.saved) < Number(g.target))
     .reduce((s, g) => s + (Number(g.target) - Number(g.saved)) / monthsBetween(today, String(g.due_date)), 0);
+
+  const form = (
+    <ResetForm action={addSavingsGoal} success="Meta creada" className="space-y-4">
+      <Input name="name" required maxLength={120} placeholder="Ej. Fondo de emergencia" aria-label="Nombre" />
+      <MoneyField name="target" label="¿Cuánto necesitas?" quickAdd={[10000, 50000, 100000]} />
+      <DateField name="due_date" label="Fecha objetivo (opcional)" />
+      <Button type="submit" className="w-full">Crear meta</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -73,18 +85,16 @@ export default async function AhorroPage() {
           })}
           {!goals.length && <div className="sm:col-span-2"><EmptyState title="Sin metas de ahorro" hint="Crea la primera: un viaje, un fondo de emergencia…" /></div>}
         </div>
-        <Reveal i={3}>
+        <Reveal className="hidden xl:block" i={3}>
           <Card>
             <CardHeader title="Nueva meta" />
-            <ResetForm action={addSavingsGoal} className="space-y-3">
-              <Input name="name" required maxLength={120} placeholder="Ej. Fondo de emergencia" />
-              <Input name="target" type="number" inputMode="decimal" min={1} step="0.01" required placeholder="¿Cuánto necesitas?" />
-              <Input name="due_date" type="date" aria-label="Fecha objetivo" />
-              <Button type="submit" className="w-full">Crear meta</Button>
-            </ResetForm>
+            {form}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nueva meta de ahorro" label="Nueva meta de ahorro">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

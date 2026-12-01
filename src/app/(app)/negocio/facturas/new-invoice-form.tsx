@@ -6,7 +6,8 @@ import { Plus, X } from "lucide-react";
 import { addInvoice } from "../actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Field, Select } from "@/components/ui/fields";
+import { Field } from "@/components/ui/fields";
+import { ComboField, NumberInputField } from "@/components/ui/arc-fields";
 import { money } from "@/lib/utils";
 
 type Line = { key: number; description: string; qty: number; price: number };
@@ -18,21 +19,12 @@ export function NewInvoiceForm({ clients }: { clients: { id: number; name: strin
 
   return (
     <form action={addInvoice} className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Field label="Cliente">
-          <Select name="client_id" required defaultValue="">
-            <option value="" disabled>Elige…</option>
-            {clients.map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
-            ))}
-          </Select>
-        </Field>
+      <div className="grid items-end gap-4 sm:grid-cols-3">
+        <ComboField name="client_id" label="Cliente" options={clients.map((c) => ({ value: String(c.id), label: c.name }))} />
         <Field label="Concepto">
           <Input name="title" required maxLength={200} placeholder="Ej. Campaña de diciembre" />
         </Field>
-        <Field label="Vence en (días)">
-          <Input name="due_days" type="number" min={0} max={365} defaultValue={30} />
-        </Field>
+        <NumberInputField name="due_days" label="Vence en (días)" defaultValue={30} min={0} max={365} step={15} />
       </div>
 
       <div className="space-y-2">

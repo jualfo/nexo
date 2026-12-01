@@ -1,12 +1,13 @@
 "use client";
 
 import { useNotify } from "@/components/ui/notify";
-import { useRef, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { Plus, X } from "lucide-react";
 import { addBlock, deleteBlock } from "../actions";
 import { AREAS } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DateField, SelectField, TimeField } from "@/components/ui/arc-fields";
 import { Badge } from "@/components/ui/badge";
 
 type Block = { id: number; title: string; area: string; start_time: string; end_time: string };
@@ -40,29 +41,29 @@ export function BlockItem({ block }: { block: Block }) {
 
 export function NewBlockForm({ date }: { date: string }) {
   const notify = useNotify();
-  const ref = useRef<HTMLFormElement>(null);
+  const [round, setRound] = useState(0);
   return (
     <form
-      ref={ref}
-      key={date}
       action={async (fd) => {
-        await addBlock(fd);
-        ref.current?.reset();
-        notify.success("Bloque agregado");
+        try {
+          await addBlock(fd);
+          setRound((r) => r + 1);
+          notify.success("Bloque agregado");
+        } catch {
+          notify.error();
+        }
       }}
-      className="space-y-3"
+      className="space-y-4"
     >
-      <Input name="title" placeholder="Ej. Revisión semanal" required maxLength={160} />
-      <Input name="block_date" type="date" defaultValue={date} required aria-label="Fecha" />
-      <div className="grid grid-cols-2 gap-2">
-        <Input name="start_time" type="time" defaultValue="09:00" required aria-label="Inicio" />
-        <Input name="end_time" type="time" defaultValue="10:00" required aria-label="Fin" />
+      <div key={`${date}-${round}`} className="space-y-4">
+        <Input name="title" placeholder="Ej. Revisión semanal" required maxLength={160} aria-label="Título" />
+        <DateField name="block_date" label="Fecha" defaultValue={date} />
+        <div className="grid grid-cols-2 gap-3">
+          <TimeField name="start_time" label="Inicio" defaultValue="09:00" />
+          <TimeField name="end_time" label="Fin" defaultValue="10:00" />
+        </div>
+        <SelectField name="area" label="Área" defaultValue={AREAS[0]} options={AREAS.map((a) => ({ value: a, label: a }))} />
       </div>
-      <select name="area" className="h-11 w-full rounded-xl border bg-surface px-3 text-sm">
-        {AREAS.map((a) => (
-          <option key={a}>{a}</option>
-        ))}
-      </select>
       <Button type="submit" className="w-full">
         <Plus className="h-4 w-4" /> Agregar bloque
       </Button>

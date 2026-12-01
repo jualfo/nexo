@@ -2,12 +2,13 @@
 
 import { ConfirmDelete } from "@/components/ui/confirm-delete";
 import { useNotify } from "@/components/ui/notify";
-import { useRef, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { Minus, Plus } from "lucide-react";
 import { addGoal, deleteGoal, stepGoal } from "../actions";
 import { AREAS } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DateField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
 
 export function GoalControls({ id, target }: { id: number; target: number }) {
   const [pending, start] = useTransition();
@@ -27,28 +28,27 @@ export function GoalControls({ id, target }: { id: number; target: number }) {
 
 export function NewGoalForm() {
   const notify = useNotify();
-  const ref = useRef<HTMLFormElement>(null);
+  const [round, setRound] = useState(0);
   return (
     <form
-      ref={ref}
       action={async (fd) => {
-        await addGoal(fd);
-        ref.current?.reset();
-        notify.success("Meta creada");
+        try {
+          await addGoal(fd);
+          setRound((r) => r + 1);
+          notify.success("Meta creada");
+        } catch {
+          notify.error();
+        }
       }}
-      className="flex h-full flex-col gap-3"
+      className="flex h-full flex-col gap-4"
     >
       <p className="font-semibold">Nueva meta</p>
-      <Input name="title" placeholder="Ej. Correr 10 km" required maxLength={200} />
-      <div className="grid grid-cols-2 gap-2">
-        <select name="area" className="h-11 rounded-xl border bg-surface px-3 text-sm">
-          {AREAS.map((a) => (
-            <option key={a}>{a}</option>
-          ))}
-        </select>
-        <Input name="target" type="number" min={1} defaultValue={100} aria-label="Objetivo" />
+      <div key={round} className="flex flex-col gap-4">
+        <Input name="title" placeholder="Ej. Correr 10 km" required maxLength={200} aria-label="Meta" />
+        <SelectField name="area" label="Área" defaultValue={AREAS[0]} options={AREAS.map((a) => ({ value: a, label: a }))} />
+        <NumberInputField name="target" label="Objetivo" defaultValue={100} min={1} max={100000} />
+        <DateField name="due_date" label="Fecha límite (opcional)" />
       </div>
-      <Input name="due_date" type="date" aria-label="Fecha límite" />
       <Button type="submit" className="mt-auto">
         <Plus className="h-4 w-4" /> Agregar meta
       </Button>

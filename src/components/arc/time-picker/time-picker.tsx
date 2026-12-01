@@ -33,7 +33,7 @@ const valueRoll: Variants = {
 /** Reduced motion keeps a short crossfade; the resting state matches valueRoll so server and client markup agree. */
 const valueFade: Variants = { enter: { opacity: 0 }, center: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: motionTokens.duration.instant } }, exit: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
 
-export function TimePicker({ label, value, defaultValue = "09:00", onChange, description, placeholder = "Select a time", minuteStep = 15, format = "12h", disabled = false, className }: TimePickerProps) {
+export function TimePicker({ label, value, defaultValue = "09:00", onChange, description, placeholder = "Elige una hora", minuteStep = 15, format = "12h", disabled = false, className }: TimePickerProps) {
   const id = useId();
   const labelId = `${id}-label`;
   const valueId = `${id}-value`;

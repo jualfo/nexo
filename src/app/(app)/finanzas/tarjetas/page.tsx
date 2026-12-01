@@ -12,6 +12,9 @@ import { EmptyState, Select } from "@/components/ui/fields";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addAccount, deleteAccount } from "../actions";
 
 export const metadata: Metadata = { title: "Tarjetas y cuentas" };
@@ -30,6 +33,16 @@ export default async function TarjetasPage() {
   );
   const assets = accounts.filter((a) => a.kind !== "credit").reduce((s, a) => s + Number(a.balance), 0);
   const debt = accounts.filter((a) => a.kind === "credit").reduce((s, a) => s + Math.min(0, Number(a.balance)), 0);
+
+  const form = (
+    <ResetForm action={addAccount} success="Cuenta agregada" className="space-y-4">
+      <Input name="name" required maxLength={80} placeholder="Ej. Popular corriente" aria-label="Nombre" />
+      <SelectField name="kind" label="Tipo" defaultValue="checking" options={Object.entries(ACCOUNT_KINDS).map(([k, v]) => ({ value: k, label: v }))} />
+      <Input name="last4" inputMode="numeric" pattern="\d{4}" maxLength={4} placeholder="Últimos 4 dígitos (opcional)" aria-label="Últimos 4 dígitos" />
+      <MoneyField name="opening_balance" label="Saldo actual" quickAdd={[]} />
+      <Button type="submit" className="w-full">Agregar</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -80,25 +93,16 @@ export default async function TarjetasPage() {
           ))}
           {!accounts.length && <div className="sm:col-span-2"><EmptyState title="Aún no tienes cuentas" hint="Agrega tu primera cuenta o tarjeta." /></div>}
         </div>
-        <Reveal i={3}>
+        <Reveal className="hidden xl:block" i={3}>
           <Card>
             <CardHeader title="Nueva cuenta o tarjeta" />
-            <ResetForm action={addAccount} className="space-y-3">
-              <Input name="name" required maxLength={80} placeholder="Ej. Popular corriente" />
-              <div className="grid grid-cols-2 gap-2">
-                <Select name="kind" defaultValue="checking">
-                  {Object.entries(ACCOUNT_KINDS).map(([k, v]) => (
-                    <option key={k} value={k}>{v}</option>
-                  ))}
-                </Select>
-                <Input name="last4" inputMode="numeric" pattern="\d{4}" maxLength={4} placeholder="Últimos 4" />
-              </div>
-              <Input name="opening_balance" type="number" step="0.01" placeholder="Saldo actual" />
-              <Button type="submit" className="w-full">Agregar</Button>
-            </ResetForm>
+            {form}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nueva cuenta o tarjeta" label="Agregar cuenta">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

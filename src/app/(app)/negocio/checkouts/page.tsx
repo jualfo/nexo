@@ -13,6 +13,9 @@ import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { CopyLink } from "./copy-link";
 import { addPaymentLink, recordLinkPayment, togglePaymentLink } from "../actions";
 
@@ -29,6 +32,15 @@ export default async function CheckoutsPage() {
   const collected = links.reduce((s, l) => s + Number(l.amount) * l.paid_count, 0);
   const views = links.reduce((s, l) => s + l.views, 0);
   const paid = links.reduce((s, l) => s + l.paid_count, 0);
+
+  const form = (
+    <ResetForm action={addPaymentLink} success="Link creado" className="space-y-4">
+      <Input name="title" required maxLength={160} placeholder="Ej. Sesión de fotos (1 hora)" aria-label="Concepto" />
+      <MoneyField name="amount" label="Monto" quickAdd={[1000, 2500, 5000]} />
+      <Textarea name="description" maxLength={500} placeholder="Detalles o instrucciones (opcional)" aria-label="Detalles" />
+      <Button type="submit" className="w-full">Crear link</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -73,18 +85,16 @@ export default async function CheckoutsPage() {
             <div className="sm:col-span-2"><EmptyState title="Sin links de pago" hint="Crea el primero y compártelo por WhatsApp o correo." /></div>
           )}
         </div>
-        <Reveal i={3}>
+        <Reveal className="hidden xl:block" i={3}>
           <Card>
             <CardHeader title="Nuevo link" />
-            <ResetForm action={addPaymentLink} className="space-y-3">
-              <Input name="title" required maxLength={160} placeholder="Ej. Sesión de fotos (1 hora)" />
-              <Input name="amount" type="number" min={0.01} step="0.01" required placeholder="Monto" />
-              <Textarea name="description" maxLength={500} placeholder="Detalles o instrucciones (opcional)" />
-              <Button type="submit" className="w-full">Crear link</Button>
-            </ResetForm>
+            {form}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nuevo link de pago" label="Nuevo link de pago">
+        {form}
+      </MobileSheet>
     </div>
   );
 }

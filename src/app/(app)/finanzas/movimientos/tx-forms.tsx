@@ -1,7 +1,7 @@
 "use client";
 
 import { useNotify } from "@/components/ui/notify";
-import { useRef, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { addTransaction, deleteTransaction } from "../actions";
@@ -9,68 +9,59 @@ import { CATEGORIES, INCOME_CATEGORIES } from "@/lib/finance";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/fields";
+import { DateField, MoneyField, SegmentedField, SelectField, SwitchField } from "@/components/ui/arc-fields";
 import { cn, todayISO } from "@/lib/utils";
 
 type Opt = { id: number; name: string };
 
 export function NewTransactionForm({ accounts, members }: { accounts: Opt[]; members: Opt[] }) {
   const notify = useNotify();
-  const ref = useRef<HTMLFormElement>(null);
   const [type, setType] = useState<"out" | "in">("out");
+  const [round, setRound] = useState(0);
   const cats: readonly string[] = type === "out" ? CATEGORIES : INCOME_CATEGORIES;
 
   return (
     <form
-      ref={ref}
       action={async (fd) => {
-        await addTransaction(fd);
-        ref.current?.reset();
-        notify.success(type === "out" ? "Gasto guardado" : "Ingreso guardado");
+        try {
+          await addTransaction(fd);
+          setRound((r) => r + 1);
+          notify.success(type === "out" ? "Gasto guardado" : "Ingreso guardado");
+        } catch {
+          notify.error();
+        }
       }}
-      className="space-y-3"
+      className="space-y-4"
     >
-      <input type="hidden" name="type" value={type} />
-      <div className="grid grid-cols-2 rounded-xl border bg-surface-2 p-1">
-        {(["out", "in"] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            onClick={() => setType(t)}
-            className={cn("h-9 rounded-lg text-sm transition-colors", type === t ? "bg-surface font-medium shadow-sm" : "text-muted")}
-          >
-            {t === "out" ? "Gasto" : "Ingreso"}
-          </button>
-        ))}
+      <SegmentedField
+        name="type"
+        label="Tipo de movimiento"
+        value={type}
+        onValueChange={(v) => setType(v as "out" | "in")}
+        options={[
+          { value: "out", label: "Gasto" },
+          { value: "in", label: "Ingreso" },
+        ]}
+      />
+      <div key={`${round}-${type}`} className="space-y-4">
+        <MoneyField name="amount" label="Monto" />
+        <Input name="description" required maxLength={160} placeholder={type === "out" ? "¿En qué?" : "¿De dónde?"} aria-label="Descripción" />
+        <SelectField name="category" label="Categoría" defaultValue={cats[0]} options={cats.map((c) => ({ value: c, label: c }))} />
+        <DateField name="occurred_at" label="Fecha" defaultValue={todayISO()} />
+        <SelectField name="account_id" label="Cuenta" defaultValue={String(accounts[0]?.id ?? "")} options={accounts.map((a) => ({ value: String(a.id), label: a.name }))} />
+        {members.length > 0 && (
+          <>
+            <SelectField
+              name="member_id"
+              label="¿Quién lo pagó?"
+              placeholder="Opcional"
+              options={members.map((m) => ({ value: String(m.id), label: m.name }))}
+            />
+            <SwitchField name="shared" label="Gasto compartido de la casa" />
+          </>
+        )}
       </div>
-      <Input name="amount" type="number" inputMode="decimal" min={0.01} step="0.01" required placeholder="Monto" className="text-lg font-semibold" />
-      <Input name="description" required maxLength={160} placeholder={type === "out" ? "¿En qué?" : "¿De dónde?"} />
-      <div className="grid grid-cols-2 gap-2">
-        <Select name="category" key={type} defaultValue={cats[0]}>
-          {cats.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </Select>
-        <Input name="occurred_at" type="date" defaultValue={todayISO()} aria-label="Fecha" />
-      </div>
-      <Select name="account_id" defaultValue={accounts[0]?.id}>
-        {accounts.map((a) => (
-          <option key={a.id} value={a.id}>{a.name}</option>
-        ))}
-      </Select>
-      {members.length > 0 && (
-        <div className="grid grid-cols-[1fr_auto] items-center gap-2">
-          <Select name="member_id" defaultValue="">
-            <option value="">¿Quién? (opcional)</option>
-            {members.map((m) => (
-              <option key={m.id} value={m.id}>{m.name}</option>
-            ))}
-          </Select>
-          <label className="flex h-11 items-center gap-2 rounded-xl border px-3 text-sm">
-            <input type="checkbox" name="shared" value="1" className="h-4 w-4 accent-[var(--accent)]" /> Compartido
-          </label>
-        </div>
-      )}
-      <Button type="submit" className="w-full">Guardar</Button>
+      <Button type="submit" className="w-full" size="lg">Guardar</Button>
     </form>
   );
 }

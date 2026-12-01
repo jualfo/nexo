@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef, useState } from "react";
 import { useNotify } from "./notify";
 import { isRedirect } from "./action-button";
 
@@ -17,6 +17,7 @@ export function ResetForm({
   success?: string | false;
 }) {
   const ref = useRef<HTMLFormElement>(null);
+  const [round, setRound] = useState(0);
   const notify = useNotify();
   return (
     <form
@@ -26,6 +27,7 @@ export function ResetForm({
         try {
           await action(fd);
           ref.current?.reset();
+          setRound((r) => r + 1); // vuelve a montar los campos controlados (Arc)
           if (success) notify.success(success);
         } catch (e) {
           if (isRedirect(e)) throw e;
@@ -33,7 +35,7 @@ export function ResetForm({
         }
       }}
     >
-      {children}
+      <Fragment key={round}>{children}</Fragment>
     </form>
   );
 }

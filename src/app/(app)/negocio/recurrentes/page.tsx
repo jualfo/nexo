@@ -13,6 +13,9 @@ import { ActionButton } from "@/components/ui/action-button";
 import { ResetForm } from "@/components/ui/reset-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
+import { ComboField, DateField, MoneyField, NumberInputField, SelectField } from "@/components/ui/arc-fields";
+import { MobileSheet } from "@/components/ui/mobile-sheet";
+
 import { addRecurring, runRecurring, toggleRecurring } from "../actions";
 
 export const metadata: Metadata = { title: "Recurrentes" };
@@ -33,6 +36,17 @@ export default async function RecurrentesPage() {
   const active = rows.filter((r) => r.active);
   const mrr = active.reduce((s, r) => s + Number(r.amount) * MONTHLY_FACTOR[r.frequency], 0);
   const due = active.filter((r) => String(r.next_date).slice(0, 10) <= today);
+
+  const form = (
+    <ResetForm action={addRecurring} success="Recurrente creada" className="space-y-4">
+      <ComboField name="client_id" label="Cliente" options={clients.map((c) => ({ value: String(c.id), label: c.name }))} />
+      <Input name="title" required maxLength={200} placeholder="Ej. Iguala de redes sociales" aria-label="Concepto" />
+      <MoneyField name="amount" label="Monto por periodo" quickAdd={[5000, 10000, 25000]} />
+      <SelectField name="frequency" label="Frecuencia" defaultValue="monthly" options={Object.entries(FREQUENCIES).map(([k, v]) => ({ value: k, label: v.label }))} />
+      <DateField name="next_date" label="Primera factura" defaultValue={today} />
+      <Button type="submit" className="w-full">Crear</Button>
+    </ResetForm>
+  );
 
   return (
     <div className="space-y-6">
@@ -81,35 +95,20 @@ export default async function RecurrentesPage() {
             )}
           </Card>
         </Reveal>
-        <Reveal i={5}>
+        <Reveal className="hidden xl:block" i={5}>
           <Card>
             <CardHeader title="Nueva recurrente" />
             {clients.length ? (
-              <ResetForm action={addRecurring} className="space-y-3">
-                <Select name="client_id" required defaultValue="">
-                  <option value="" disabled>Cliente…</option>
-                  {clients.map((c) => (
-                    <option key={c.id} value={c.id}>{c.name}</option>
-                  ))}
-                </Select>
-                <Input name="title" required maxLength={200} placeholder="Ej. Iguala de redes sociales" />
-                <Input name="amount" type="number" min={0.01} step="0.01" required placeholder="Monto por periodo" />
-                <div className="grid grid-cols-2 gap-2">
-                  <Select name="frequency" defaultValue="monthly">
-                    {Object.entries(FREQUENCIES).map(([k, v]) => (
-                      <option key={k} value={k}>{v.label}</option>
-                    ))}
-                  </Select>
-                  <Input name="next_date" type="date" defaultValue={today} aria-label="Primera fecha" />
-                </div>
-                <Button type="submit" className="w-full">Crear</Button>
-              </ResetForm>
+              form
             ) : (
               <p className="text-sm text-muted">Primero agrega un cliente en Clientes.</p>
             )}
           </Card>
         </Reveal>
       </div>
+      <MobileSheet title="Nueva recurrente" label="Nueva factura recurrente">
+        {clients.length ? form : <p className="text-sm text-muted">Primero agrega un cliente en Clientes.</p>}
+      </MobileSheet>
     </div>
   );
 }
