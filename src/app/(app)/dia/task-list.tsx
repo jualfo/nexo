@@ -58,7 +58,7 @@ export function TaskList({ tasks, date }: { tasks: Task[]; date?: string }) {
         <input
           name="title"
           placeholder="Agregar una tarea y pulsar Enter"
-          className="h-8 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
+          className="h-8 min-w-0 flex-1 bg-transparent text-base sm:text-[15px] outline-none placeholder:text-muted"
           maxLength={200}
         />
       </form>

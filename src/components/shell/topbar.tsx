@@ -14,7 +14,7 @@ export function Topbar({ onOpenCommand }: { onOpenCommand: () => void }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <header className="print:hidden sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur sm:px-6">
+    <header className="print:hidden sticky top-0 z-30 flex h-[calc(4rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] items-center gap-3 border-b bg-background/80 px-4 backdrop-blur sm:px-6">
       <div className="lg:hidden">
         <Logo compact />
       </div>
@@ -41,7 +41,13 @@ export function Topbar({ onOpenCommand }: { onOpenCommand: () => void }) {
           <Sun className="h-4 w-4 dark:hidden" />
           <Moon className="hidden h-4 w-4 dark:block" />
         </Button>
-        <form action={logout}>
+        <form
+          action={logout}
+          onSubmit={() => {
+            // Al salir, borra las páginas guardadas para uso sin conexión.
+            if ("caches" in window) caches.keys().then((ks) => ks.filter((k) => k.endsWith("-pages")).forEach((k) => caches.delete(k)));
+          }}
+        >
           <Button variant="ghost" size="icon" aria-label="Salir" type="submit">
             <LogOut className="h-4 w-4" />
           </Button>

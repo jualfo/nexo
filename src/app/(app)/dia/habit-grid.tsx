@@ -49,7 +49,7 @@ export function HabitGrid({ habits, days, done }: { habits: { id: number; name: 
                       })
                     }
                     className={cn(
-                      "mx-auto grid h-6 w-6 place-items-center rounded-full border transition-colors",
+                      "mx-auto grid h-8 w-8 place-items-center rounded-full border transition-colors sm:h-6 sm:w-6",
                       on ? "border-accent bg-accent" : "hover:border-accent",
                     )}
                   >

@@ -49,12 +49,12 @@ export const MODULES: NavModule[] = [
     icon: Landmark,
     items: [
       { label: "Resumen", href: "/finanzas", icon: Landmark, ready: true },
-      { label: "Tarjetas", href: "/finanzas/tarjetas", icon: CreditCard },
-      { label: "Movimientos", href: "/finanzas/movimientos", icon: ArrowLeftRight },
-      { label: "Insights", href: "/finanzas/insights", icon: PieChart },
-      { label: "Presupuestos", href: "/finanzas/presupuestos", icon: Gauge },
-      { label: "Ahorro", href: "/finanzas/ahorro", icon: PiggyBank },
-      { label: "Hogar", href: "/finanzas/hogar", icon: Home },
+      { label: "Tarjetas", href: "/finanzas/tarjetas", icon: CreditCard, ready: true },
+      { label: "Movimientos", href: "/finanzas/movimientos", icon: ArrowLeftRight, ready: true },
+      { label: "Insights", href: "/finanzas/insights", icon: PieChart, ready: true },
+      { label: "Presupuestos", href: "/finanzas/presupuestos", icon: Gauge, ready: true },
+      { label: "Ahorro", href: "/finanzas/ahorro", icon: PiggyBank, ready: true },
+      { label: "Hogar", href: "/finanzas/hogar", icon: Home, ready: true },
     ],
   },
 ];

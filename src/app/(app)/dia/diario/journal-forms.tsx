@@ -23,7 +23,7 @@ export function JournalForm({ kind }: { kind: "entry" | "gratitude" }) {
         maxLength={5000}
         rows={kind === "gratitude" ? 2 : 6}
         placeholder={kind === "gratitude" ? "Algo por lo que estás agradecido…" : "Escribe libremente…"}
-        className="w-full resize-y rounded-xl border bg-surface p-3.5 text-[15px] leading-relaxed outline-none placeholder:text-muted focus:shadow-[0_0_0_3px_var(--ring)]"
+        className="w-full resize-y rounded-xl border bg-surface p-3.5 text-base sm:text-[15px] leading-relaxed outline-none placeholder:text-muted focus:shadow-[0_0_0_3px_var(--ring)]"
       />
       <Button type="submit" className="w-full">
         <Plus className="h-4 w-4" /> {kind === "gratitude" ? "Agregar" : "Guardar entrada"}

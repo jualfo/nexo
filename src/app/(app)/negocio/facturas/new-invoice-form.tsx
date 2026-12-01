@@ -70,7 +70,7 @@ export function NewInvoiceForm({ clients }: { clients: { id: number; name: strin
         <p className="text-lg">
           Total <span className="font-semibold tabular-nums">{money(total, { decimals: true })}</span>
         </p>
-        <div className="flex gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
           <Link href="/negocio/facturas" className="inline-flex h-10 items-center rounded-xl px-4 text-sm text-muted hover:bg-surface-2">Cancelar</Link>
           <Button type="submit" variant="secondary">Guardar borrador</Button>
           <Button type="submit" name="send" value="1">Guardar y marcar enviada</Button>

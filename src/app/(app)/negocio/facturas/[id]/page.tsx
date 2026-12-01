@@ -67,9 +67,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
       </Reveal>
 
       <Reveal i={1}>
-        <Card className="relative mx-auto max-w-3xl overflow-hidden p-8 sm:p-10 print:border-0 print:shadow-none">
+        <Card className="relative mx-auto max-w-3xl overflow-hidden p-5 sm:p-10 print:border-0 print:shadow-none">
           {inv.status === "paid" && (
-            <div className="pointer-events-none absolute right-8 top-24 -rotate-12 rounded-xl border-4 border-accent px-4 py-1 text-3xl font-black uppercase tracking-widest text-accent opacity-80">
+            <div className="pointer-events-none absolute right-4 top-20 -rotate-12 rounded-xl border-4 border-accent px-3 py-1 text-xl sm:right-8 sm:top-24 sm:px-4 sm:text-3xl font-black uppercase tracking-widest text-accent opacity-80">
               Pagada
             </div>
           )}
@@ -87,7 +87,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               <li key={s.label} className="relative flex flex-col items-center gap-1.5 text-center">
                 {i > 0 && <span className={cn("absolute right-1/2 top-2 h-0.5 w-full", s.done ? (s.warn ? "bg-danger" : "bg-accent") : "bg-border")} />}
                 <span className={cn("relative h-4 w-4 rounded-full border-2", s.done ? (s.warn ? "border-danger bg-danger" : "border-accent bg-accent") : "border-border bg-surface")} />
-                <span className="text-xs font-medium">{s.label}</span>
+                <span className="text-[11px] font-medium sm:text-xs">{s.label}</span>
                 <span className="text-[11px] text-muted">{s.date ? shortDate(s.date) : "—"}</span>
               </li>
             ))}
@@ -113,7 +113,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
             </div>
           </div>
 
-          <table className="mt-6 w-full text-sm">
+          <div className="-mx-5 mt-6 overflow-x-auto px-5 sm:mx-0 sm:px-0"><table className="w-full min-w-[460px] text-sm">
             <thead>
               <tr className="text-left text-xs uppercase tracking-wider text-muted">
                 <th className="pb-2 font-medium">Descripción</th>
@@ -132,7 +132,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
 
           <div className="mt-6 flex justify-end">
             <div className="w-64 space-y-2 text-sm">

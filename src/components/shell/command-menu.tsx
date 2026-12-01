@@ -51,7 +51,7 @@ export function CommandMenu({ open, setOpen }: { open: boolean; setOpen: (v: boo
               <Command.Input
                 autoFocus
                 placeholder="Buscar páginas y acciones…"
-                className="h-12 w-full border-b bg-transparent px-4 text-[15px] outline-none placeholder:text-muted"
+                className="h-12 w-full border-b bg-transparent px-4 text-base sm:text-[15px] outline-none placeholder:text-muted"
               />
               <Command.List className="max-h-[360px] overflow-y-auto p-2">
                 <Command.Empty className="p-6 text-center text-sm text-muted">Sin resultados</Command.Empty>

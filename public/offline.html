@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c6a55">
+<title>Sin conexión · Nexo</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f5f4ef; color: #1b1a17; padding: 24px; box-sizing: border-box; }
+  @media (prefers-color-scheme: dark) { body { background: #0e100f; color: #ecede9; } .card { background: #161917 !important; border-color: #272c29 !important; } p { color: #8f958f !important; } }
+  .card { max-width: 360px; text-align: center; background: #fff; border: 1px solid #e6e3da; border-radius: 20px; padding: 32px 24px; }
+  img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: 22px; margin: 16px 0 6px; }
+  p { color: #6c685e; margin: 0 0 20px; line-height: 1.5; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 20px; background: #2c6a55; color: #fff; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img src="/icons/icon-192.png" alt="">
+    <h1>Sin conexión</h1>
+    <p>No hay internet en este momento. Las páginas que ya abriste siguen disponibles; lo demás vuelve cuando regrese la conexión.</p>
+    <button onclick="location.reload()">Reintentar</button>
+  </div>
+</body>
+</html>

@@ -17,6 +17,7 @@ export function PageHeader({ title, description, action }: { title: string; desc
 /** Pestañas por URL (?tab=…), sin estado en el cliente. */
 export function LinkTabs({ tabs, active }: { tabs: { id: string; label: string; href: string; count?: number }[]; active: string }) {
   return (
+    <div className="-mx-4 max-w-[100vw] overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
     <div className="inline-flex rounded-xl border bg-surface p-1">
       {tabs.map((t) => (
         <Link
@@ -24,7 +25,7 @@ export function LinkTabs({ tabs, active }: { tabs: { id: string; label: string; 
           href={t.href}
           scroll={false}
           className={cn(
-            "flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm transition-colors",
+            "flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm transition-colors",
             t.id === active ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-foreground",
           )}
         >
@@ -32,6 +33,7 @@ export function LinkTabs({ tabs, active }: { tabs: { id: string; label: string; 
           {t.count != null && <span className="text-xs opacity-70">{t.count}</span>}
         </Link>
       ))}
+    </div>
     </div>
   );
 }
