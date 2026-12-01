@@ -80,7 +80,7 @@ export default async function FinanzasInsightsPage({ searchParams }: { searchPar
         <Reveal i={5} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Por categoría" hint="Comparado con el mes anterior" />
-            <div className="mb-4 flex justify-center">
+            <div className="mb-4 min-w-0">
               <CategoryDonut data={byCat.map((c) => ({ category: c.category, spent: Number(c.spent) }))} />
             </div>
             <ul className="divide-y">

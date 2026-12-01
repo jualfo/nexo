@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffectEvent } from "../lib/use-effect-event";
 import type { CSSProperties, Dispatch, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, SetStateAction } from "react";
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion, useTransform } from "motion/react";
