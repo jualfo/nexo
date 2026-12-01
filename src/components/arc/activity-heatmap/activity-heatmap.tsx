@@ -358,7 +358,7 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
     <div className={styles.header}>
       <p className={styles.summary}>
         <span className={styles.total}><RollingNumber value={model.total} locale={locale} reduced={reduced} /> {noun(model.total, unit)}</span>{" "}
-        <span className={styles.period}>in <RiseText text={period} reduced={reduced} /></span>
+        <span className={styles.period}><RiseText text={period} reduced={reduced} /></span>
         <span className={styles.srOnly} role="status">{summary}</span>
       </p>
       {actions && <div className={styles.actions}>{actions}</div>}

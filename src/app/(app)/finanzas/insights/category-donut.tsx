@@ -13,6 +13,7 @@ export function CategoryDonut({ data }: { data: { category: string; spent: numbe
       otherLabel="Otras"
       formatValue={(v) => money(v)}
       size={180}
+      legend={false}
       maxSegments={7}
       data={data.map((d) => ({ key: d.category, label: d.category, value: d.spent, color: CATEGORY_COLORS[d.category] }))}
     />
