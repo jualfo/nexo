@@ -83,7 +83,27 @@ pm2 save
 pm2 startup systemd -u root --hp /root >/dev/null 2>&1 || true
 
 # ── Proxy web
-if [ -d /usr/local/cpanel ]; then
+if [ -d /usr/local/lsws ] || [ -d /usr/local/CyberCP ]; then
+  say "CyberPanel / OpenLiteSpeed detectado: no instalo Nginx"
+  if systemctl is-active --quiet nginx 2>/dev/null; then systemctl disable --now nginx || true; fi
+  cat <<EOF
+Para publicar $DOMAIN en CyberPanel:
+  1. Websites > Create Website: $DOMAIN  (y SSL > Manage SSL > emitir)
+  2. Websites > $DOMAIN > Manage > vHost Conf, agrega al final:
+        extprocessor nexo {
+          type                    proxy
+          address                 127.0.0.1:$PORT
+          maxConns                100
+          initTimeout             60
+          retryTimeout            0
+          respBuffer              0
+        }
+  3. Rewrite Rules del mismo sitio:
+        RewriteEngine On
+        RewriteRule ^(.*)\$ http://nexo/\$1 [P,L]
+  4. systemctl restart lsws
+EOF
+elif [ -d /usr/local/cpanel ]; then
   say "Servidor WHM/cPanel detectado: no toco Apache"
   cat <<EOF
 Para publicar $DOMAIN en cPanel:
