@@ -1,0 +1,74 @@
+# Componentes gratis de Arc (uiarc.dev) instalados en src/components/arc/
+# Al cambiar este archivo, GitHub Actions corre el CLI de shadcn y sube los archivos.
+arc-foundation
+# Acciones
+button
+action-button
+copy-button
+icon-morph
+confirm-morph
+swipe-actions
+dropdown-menu
+user-menu
+theme-switch
+# Formularios
+input
+textarea
+search-field
+number-field
+money-input
+select
+combobox
+chip-group
+checkbox
+switch
+segmented-control
+toggle-group
+slider
+rating
+calendar
+date-picker
+time-picker
+inline-edit
+# Navegación y estructura
+tabs
+breadcrumb
+scroll-area
+accordion
+expandable-text
+# Superficies
+dialog
+drawer
+bottom-sheet
+popover
+tooltip
+# Avisos y estados
+alert
+toast
+toast-stack
+progress
+skeleton
+stepper
+usage-meter
+onboarding-checklist
+empty-state
+# Datos
+avatar
+avatar-group
+badge
+card
+metric-card
+line-chart
+bar-chart
+donut-chart
+sparkline
+gauge
+activity-heatmap
+animated-counter
+sortable-data-table
+reorderable-list
+filter-toolbar
+timeline
+# Texto
+text-morph
+slot-text
