@@ -39,14 +39,14 @@ export default async function CotizacionesPage() {
     <div className="space-y-6">
       <PageHeader title="Cotizaciones" description="Del borrador al sí del cliente, y de ahí a la factura." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Con el cliente" value={money(sum("sent"))} sub={`${col("sent").length} enviadas`} tone="warning" /></Reveal>
         <Reveal i={2}><Stat label="Listo para facturar" value={money(sum("accepted"))} sub={`${accepted} aceptadas`} tone="accent" /></Reveal>
         <Reveal i={3}><Stat label="En borrador" value={money(sum("draft"))} sub={`${col("draft").length} cotizaciones`} /></Reveal>
         <Reveal i={4}><Stat label="Tasa de aceptación" value={`${pct(accepted, decided)}%`} sub={`${accepted} de ${decided} decididas`} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[1fr_1fr_1fr_1fr_300px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_1fr_1fr_1fr_300px]">
         {ORDER.map((s, ci) => (
           <Reveal key={s} i={ci + 5}>
             <div className="flex h-full flex-col gap-3 rounded-[var(--radius-card)] bg-surface-2 p-3 ring-1 ring-inset ring-border">

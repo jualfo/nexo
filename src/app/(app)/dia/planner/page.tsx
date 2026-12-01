@@ -80,7 +80,7 @@ export default async function PlannerPage({ searchParams }: { searchParams: Prom
         </div>
       </Reveal>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={2} className="xl:col-span-2">
           <Card className="h-full">
             <p className="mb-4 text-lg font-semibold capitalize">{fmt(selected, { weekday: "long", day: "numeric", month: "long" })}</p>

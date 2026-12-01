@@ -68,7 +68,7 @@ export default async function HogarPage({ searchParams }: { searchParams: Promis
         <Reveal i={3} className="col-span-2 xl:col-span-1"><Stat label="Pagos para quedar a mano" value={settle.length} sub={settle.length ? "ver abajo" : "todo cuadrado"} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
           <Reveal i={4}>
             <Card>

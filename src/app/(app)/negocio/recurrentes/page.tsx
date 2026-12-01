@@ -38,13 +38,13 @@ export default async function RecurrentesPage() {
     <div className="space-y-6">
       <PageHeader title="Recurrentes" description="Igualas y servicios que se facturan solos cada periodo." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Ingreso mensual recurrente" value={money(mrr)} tone="accent" /></Reveal>
         <Reveal i={2}><Stat label="Activas" value={active.length} sub={`${rows.length - active.length} en pausa`} /></Reveal>
         <Reveal i={3}><Stat label="Toca facturar" value={due.length} sub="hoy o atrasadas" tone={due.length ? "warning" : "default"} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={4} className="xl:col-span-2">
           <Card className="p-0">
             {rows.length ? (

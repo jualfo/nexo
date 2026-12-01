@@ -55,13 +55,13 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
     <div className="space-y-6">
       <PageHeader title="Clientes" description="Quién trabaja contigo, cuánto te ha pagado y qué tan rápido." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Clientes" value={clients.length} /></Reveal>
         <Reveal i={2}><Stat label="Te deben" value={money(owedTotal)} tone="warning" /></Reveal>
         <Reveal i={3}><Stat label="Pagan en promedio" value={avgDays != null ? `${avgDays} días` : "—"} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={4} className="xl:col-span-2">
           <Card className="p-0">
             {clients.length ? (

@@ -59,7 +59,7 @@ export default async function MovimientosPage({ searchParams }: { searchParams: 
         <Reveal i={3} className="col-span-2 xl:col-span-1"><Stat label="Neto" value={money(income - spend)} tone={income - spend < 0 ? "danger" : "default"} sub={`${rows.length} movimientos`} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
           <Reveal i={4}>
             <TxFilters accounts={accounts} categories={[...CATEGORIES, "Ingresos", "Ahorro"]} current={{ m: range.ym, a: accountId, c: category, q }} />

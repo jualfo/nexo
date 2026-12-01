@@ -42,8 +42,8 @@ export default async function TarjetasPage() {
         <Reveal i={3} className="col-span-2 xl:col-span-1"><Stat label="Patrimonio líquido" value={money(assets + debt)} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="grid content-start gap-4 sm:grid-cols-2 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:col-span-2">
           {accounts.map((a, i) => (
             <Reveal key={a.id} i={i + 4}>
               <div className="space-y-3">

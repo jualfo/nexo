@@ -42,13 +42,13 @@ export default async function FocoPage() {
     <div className="space-y-6">
       <PageHeader title="Foco" description="Una tarea, un temporizador. Las pausas también son parte del trabajo." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Hoy" value={minutesToHours(Number(t.today))} tone="accent" /></Reveal>
         <Reveal i={2}><Stat label="Últimos 7 días" value={minutesToHours(Number(t.week))} /></Reveal>
         <Reveal i={3}><Stat label="Sesiones" value={Number(t.n)} sub="en 7 días" /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={4}>
           <Card className="h-full">
             <CardHeader title="Temporizador" hint="Al terminar un bloque de foco se guarda solo." />
@@ -63,7 +63,7 @@ export default async function FocoPage() {
         </Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Reveal i={6}>
           <Card className="h-full">
             <CardHeader title="Por área" hint="Últimos 7 días" />

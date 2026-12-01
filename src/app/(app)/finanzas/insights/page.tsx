@@ -75,7 +75,7 @@ export default async function FinanzasInsightsPage({ searchParams }: { searchPar
         <Reveal i={4}><Stat label="Mayor categoría" value={top?.category ?? "—"} sub={top ? `${money(Number(top.spent))} · ${pct(Number(top.spent), spend)}%` : undefined} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={5} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Por categoría" hint="Comparado con el mes anterior" />

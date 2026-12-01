@@ -47,8 +47,8 @@ export default async function PresupuestosPage() {
         <Reveal i={4}><Stat label="Pasados de límite" value={over} tone={over ? "danger" : "default"} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="grid content-start gap-4 sm:grid-cols-2 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:col-span-2">
           {rows.map((b, i) => {
             const p = pct(Number(b.spent), Number(b.monthly_limit));
             const realPct = Number(b.monthly_limit) ? Math.round((Number(b.spent) / Number(b.monthly_limit)) * 100) : 0;

@@ -68,7 +68,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Foco" value={minutesToHours(focusTotal)} tone="accent" sub={`${minutesToHours(Math.round(focusTotal / range))} por día`} /></Reveal>
         <Reveal i={2}><Stat label="Hábitos cumplidos" value={`${habitRate}%`} sub={`${nHabits} hábitos activos`} /></Reveal>
         <Reveal i={3}><Stat label="Metas" value={`${Number(g.done ?? 0)} de ${Number(g.total ?? 0)}`} sub={`${Math.round(Number(g.avg ?? 0))}% de avance medio`} /></Reveal>
@@ -88,7 +88,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
         </Reveal>
       )}
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={6} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Foco por día" />

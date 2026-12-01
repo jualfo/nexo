@@ -63,7 +63,7 @@ export default async function FacturasPage({ searchParams }: { searchParams: Pro
         </Reveal>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Pendiente" value={money(total(filters.pendientes))} sub={`${count("pendientes")} facturas`} tone="warning" /></Reveal>
         <Reveal i={2}><Stat label="Vencido" value={money(total(filters.vencidas))} sub={`${count("vencidas")} facturas`} tone={count("vencidas") ? "danger" : "default"} /></Reveal>
         <Reveal i={3}><Stat label="Borradores" value={money(total(filters.borradores))} sub={`${count("borradores")} sin enviar`} /></Reveal>

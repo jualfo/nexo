@@ -44,7 +44,7 @@ export default async function HabitosPage() {
         </Card>
       </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {habits.map((h, i) => {
           const set = byHabit.get(h.id) ?? new Set<string>();
           const rate = pct(set.size, 28);

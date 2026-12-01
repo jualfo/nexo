@@ -43,8 +43,8 @@ export default async function AhorroPage() {
         <Reveal i={3} className="col-span-2 xl:col-span-1"><Stat label="Para llegar a tiempo" value={`${money(monthly)}/mes`} sub="sumando las metas con fecha" /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="grid content-start gap-4 sm:grid-cols-2 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:col-span-2">
           {goals.map((g, i) => {
             const p = pct(Number(g.saved), Number(g.target));
             const done = Number(g.saved) >= Number(g.target);

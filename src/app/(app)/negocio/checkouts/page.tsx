@@ -34,14 +34,14 @@ export default async function CheckoutsPage() {
     <div className="space-y-6">
       <PageHeader title="Links de pago" description="Comparte un enlace con el monto y los datos para pagarte." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Cobrado por links" value={money(collected)} tone="accent" sub={`${paid} pagos`} /></Reveal>
         <Reveal i={2}><Stat label="Visitas" value={views} sub={`${links.filter((l) => l.active).length} links activos`} /></Reveal>
         <Reveal i={3}><Stat label="Conversión" value={`${pct(paid, views)}%`} sub="pagos / visitas" /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="grid content-start gap-4 sm:grid-cols-2 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:col-span-2">
           {links.map((l, i) => (
             <Reveal key={l.id} i={i + 4}>
               <Card className={cn("flex h-full flex-col gap-3", !l.active && "opacity-60")}>

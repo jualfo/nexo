@@ -48,13 +48,13 @@ export default async function PagosPage() {
     <div className="space-y-6">
       <PageHeader title="Pagos" description="Todo lo que ya entró: facturas cobradas y cobros sueltos." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Este mes" value={money(Number(t.month))} tone="accent" sub={diff == null ? undefined : `${diff >= 0 ? "+" : ""}${diff}% vs. mes anterior`} /></Reveal>
         <Reveal i={2}><Stat label="Mes anterior" value={money(Number(t.prev))} /></Reveal>
         <Reveal i={3}><Stat label="En el año" value={money(Number(t.year))} /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={4} className="xl:col-span-2">
           <Card className="p-0">
             {rows.length ? (

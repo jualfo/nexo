@@ -81,7 +81,7 @@ export default async function DiaPage() {
         </p>
       </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Tareas" value={`${done}/${tasks.length}`} sub={`${pct(done, tasks.length)}% completado`} tone="accent" /></Reveal>
         <Reveal i={2}><Stat label="Foco hoy" value={minutesToHours(focusToday)} sub={`${minutesToHours(focusTotal)} en 14 días`} /></Reveal>
         <Reveal i={3}><Stat label="Hábitos hoy" value={`${habitsToday}/${habits.length}`} sub="Marca los que cumpliste abajo" /></Reveal>
@@ -94,7 +94,7 @@ export default async function DiaPage() {
         </Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={5} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Tareas de hoy" hint="Lo que hace que el día cuente." />
@@ -109,7 +109,7 @@ export default async function DiaPage() {
         </Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={7} className="xl:col-span-2">
           <Card className="h-full overflow-x-auto">
             <CardHeader title="Hábitos" hint="Últimos 7 días" />

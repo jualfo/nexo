@@ -36,7 +36,7 @@ export default async function AprobacionesPage({ searchParams }: { searchParams:
     <div className="space-y-6">
       <PageHeader title="Aprobaciones" description="Reembolsos, gastos, descuentos y castigos que esperan tu firma." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Esperando" value={pending.length} tone={pending.length ? "warning" : "default"} /></Reveal>
         <Reveal i={2}><Stat label="Monto en espera" value={money(pending.reduce((s, r) => s + Number(r.amount), 0))} /></Reveal>
         <Reveal i={3}><Stat label="Más antigua" value={oldest ? shortDate(oldest.created_at) : "—"} sub={oldest?.title} /></Reveal>
@@ -52,8 +52,8 @@ export default async function AprobacionesPage({ searchParams }: { searchParams:
         />
       </Reveal>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="grid content-start gap-4 sm:grid-cols-2 xl:col-span-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 xl:col-span-2">
           {shown.map((r, i) => (
             <Reveal key={r.id} i={i + 5}>
               <Card className="flex h-full flex-col gap-2">

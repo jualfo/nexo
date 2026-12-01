@@ -37,7 +37,7 @@ export default async function BienestarPage() {
     <div className="space-y-6">
       <PageHeader title="Bienestar" description="Agua, sueño y ánimo: lo básico que sostiene todo lo demás." />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Reveal i={1}><Stat label="Sueño promedio" value={avgSleep ? minutesToHours(avgSleep) : "—"} sub="últimos 14 días" /></Reveal>
         <Reveal i={2}><Stat label="Ánimo promedio" value={avgMood ? `${MOODS[avgMood - 1].emoji} ${MOODS[avgMood - 1].label}` : "—"} /></Reveal>
         <Reveal i={3}><Stat label="Días registrados" value={`${rows.length}/14`} /></Reveal>

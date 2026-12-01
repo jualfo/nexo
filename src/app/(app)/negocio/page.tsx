@@ -83,14 +83,14 @@ export default async function NegocioPage() {
         </p>
       </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Reveal i={1}><Stat label="Cobrado este año" value={money(t.collected)} tone="accent" /></Reveal>
         <Reveal i={2}><Stat label="Por cobrar" value={money(t.outstanding)} sub={t.avg_days ? `Cobras en ${Math.round(t.avg_days)} días de media` : undefined} /></Reveal>
         <Reveal i={3}><Stat label="Vencido" value={money(t.overdue)} sub={`${t.overdue_n} facturas`} tone={t.overdue_n ? "danger" : "default"} /></Reveal>
         <Reveal i={4}><Stat label="Cotizaciones abiertas" value={money(e.open_amount)} sub={`${e.open_n} abiertas · ${winRate}% aceptadas`} tone="warning" /></Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={5} className="xl:col-span-2">
           <Card className="h-full">
             <CardHeader title="Cobrado vs facturado" hint="Últimos 12 meses" />
@@ -114,7 +114,7 @@ export default async function NegocioPage() {
         </Reveal>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Reveal i={7} className="xl:col-span-2">
           <Card>
             <CardHeader title="Facturas recientes" />
